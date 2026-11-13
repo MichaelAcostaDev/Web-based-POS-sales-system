@@ -66,17 +66,17 @@ require_once __DIR__ . "/header.php";
                     <div class="col-sm-6">
 
                       <div class="form-group">
-                        <label>nombre</label>
+                        <label for="nombre">Nombre:</label>
                         <input type="hidden" name="idcategoria" id="idcategoria">
                         <input type="text" class="form-control" name="nombre" id="nombre"
-                          placeholder="escribir nombre" required>
+                          placeholder="Escribir nombre de la categoría" required>
                       </div>
                     </div>
                     <div class="col-sm-6">
                       <div class="form-group">
-                        <label>descripcion</label>
+                        <label for="descripcion">Descripción:</label>
                         <input type="text" class="form-control" name="descripcion"
-                          id="descripcion" placeholder="escribir descripcion" required>
+                          id="descripcion" placeholder="Escribir descripción" required>
                       </div>
                     </div>
 
@@ -111,7 +111,7 @@ require_once __DIR__ . "/header.php";
   <!-- DataTables  & Plugins -->
   <script src="../views/codigosJS/categoria.js"></script>
 
-  
+
 </body>
 
 </html>

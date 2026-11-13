@@ -9,6 +9,10 @@
     $("#btnCancelar").on("click", cancelarformulario);
     mostrarformulario(false);
     listar();
+
+    $("#formulario").on("submit", function (e) {
+      guardaryeditar(e);
+    });
   }
 
   // Limpiar los campos del formulario como nombre, descripción e idcategoria de forma automática
@@ -41,27 +45,47 @@
 
   // Lista registros de categorías como tabla
   function listar() {
-    tabla = $("#tablalistado")
-      .DataTable({
-        aProcessing: true, // Activamos el procesamiento del datatables
-        aServerSide: true, // Paginación y filtrado realizados por el servidor
-        dom: "Bfrtip", // Definimos los elementos del control de tabla
+    tabla = $("#tablalistado").DataTable({
+      aProcessing: true, // Activamos el procesamiento del datatables
+      aServerSide: true, // Paginación y filtrado realizados por el servidor
+      dom: "Bfrtip", // Definimos los elementos del control de tabla
 
-        buttons: ["copyHtml5", "excelHtml5", "csvHtml5", "pdf"],
+      buttons: ["copyHtml5", "excelHtml5", "csvHtml5", "pdf"],
 
-        ajax: {
-          url: "../ajax/categoria.php?op=listar",
-          type: "get",
-          dataType: "json",
-          error: function (e) {
-            console.log(e.responseText);
-          },
+      ajax: {
+        url: "../ajax/categoria.php?op=listar",
+        type: "get",
+        dataType: "json",
+        error: function (e) {
+          console.log(e.responseText);
         },
+      },
 
-        bDestroy: true, // Permite destruir la tabla antes de crear una nueva
-        iDisplayLength: 5, // Paginación
-        order: [[0, "desc"]], // Ordenar (columna, orden)
-      });
+      bDestroy: true, // Permite destruir la tabla antes de crear una nueva
+      iDisplayLength: 5, // Paginación
+      order: [[0, "desc"]], // Ordenar (columna, orden)
+    });
+  }
+
+  function guardaryeditar(e) {
+    e.preventDefault(); // No se activará la acción predeterminada del evento
+    $("#btnGuardar").prop("disabled", true);
+
+    let formData = new FormData($("#formulario")[0]);
+    $.ajax({
+      url: "../ajax/categoria.php?op=guardareditar",
+      type: "POST",
+      data: formData,
+      contentType: false,
+      processData: false,
+
+      success: function (datos) {
+        bootbox.alert(datos);
+        mostrarformulario(false);
+        tabla.ajax.reload();
+      },
+    });
+    limpiar();
   }
 
   init();
