@@ -29,8 +29,8 @@ require_once __DIR__ . "/header.php";
           <div class="col-md-12">
             <div class="box">
               <div class="box-header with-border">
-                <h1 class="box-title">Categoría <button class="btn btn-success" id="btnagregar"
-                    onclick="mostrarelformulario(true)"><i class="fa fa-plus-circle"></i>
+                <h1 class="box-title">Categoría <button class="btn btn-success" id="btnagregar">
+                    <i class="fa fa-plus-circle"></i>
                     Agregar</button>
                 </h1>
                 <div class="box-tools pull-right">
@@ -87,7 +87,7 @@ require_once __DIR__ . "/header.php";
                     <button class="btn btn-primary" type="submit" id="btnGuardar"><i
                         class="fa fa-save"></i> Guardar</button>
 
-                    <button class="btn btn-danger" onclick="cancelarformulario()" type="button"><i
+                    <button class="btn btn-danger" id="btnCancelar" type="button"><i
                         class="fa fa-arrow-circle-left"></i> Cancelar</button>
                   </div>
                 </form>

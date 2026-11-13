@@ -3,6 +3,10 @@
   let tabla;
 
   function init() {
+    $("#btnagregar").on("click", function () {
+      mostrarformulario(true);
+    });
+    $("#btnCancelar").on("click", cancelarformulario);
     mostrarformulario(false);
     listar();
   }
@@ -57,8 +61,7 @@
         bDestroy: true, // Permite destruir la tabla antes de crear una nueva
         iDisplayLength: 5, // Paginación
         order: [[0, "desc"]], // Ordenar (columna, orden)
-      })
-      .DataTable();
+      });
   }
 
   init();
