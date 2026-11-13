@@ -73,7 +73,7 @@
 
     let formData = new FormData($("#formulario")[0]);
     $.ajax({
-      url: "../ajax/categoria.php?op=guardareditar",
+      url: "../ajax/categoria.php?op=guardarEditar",
       type: "POST",
       data: formData,
       contentType: false,
