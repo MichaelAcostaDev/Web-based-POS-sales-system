@@ -7,6 +7,9 @@
       mostrarformulario(true);
     });
     $("#btnCancelar").on("click", cancelarformulario);
+    $("#tablalistado").on("click", ".btnEditar", function () {
+      mostrar($(this).data("id"));
+    });
     mostrarformulario(false);
     listar();
 
@@ -86,6 +89,21 @@
       },
     });
     limpiar();
+  }
+
+  function mostrar(idcategoria) {
+    $.post(
+      "../ajax/categoria.php?op=mostrar",
+      { idcategoria: idcategoria },
+
+      function (data, status) {
+        data = JSON.parse(data);
+        mostrarformulario(true);
+        $("#nombre").val(data.nombre);
+        $("#descripcion").val(data.descripcion);
+        $("#idcategoria").val(data.idcategoria);
+      },
+    );
   }
 
   init();
