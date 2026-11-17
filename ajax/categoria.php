@@ -14,12 +14,27 @@ $descripcion = isset($_POST["descripcion"]) ? limpiarCadena($_POST["descripcion"
 switch ($_GET["op"]) {
     case 'guardarEditar':
 
-        if (empty($idcategoria)) {
-            $respuesta = $categoria->insertar($nombre, $descripcion);
-            echo $respuesta ? "Categoría registrada" : "Categoría no se pudo registrar";
-        } else {
-            $respuesta = $categoria->editar($idcategoria, $nombre, $descripcion);
-            echo $respuesta ? "Categoría actualizada" : "Categoría no se pudo actualizar";
+        if ($categoria->nombreExiste($nombre, empty($idcategoria) ? null : $idcategoria)) {
+            http_response_code(409);
+            echo "Ya existe una categoría con ese nombre";
+            break;
+        }
+
+        try {
+            if (empty($idcategoria)) {
+                $respuesta = $categoria->insertar($nombre, $descripcion);
+                echo $respuesta ? "Categoría registrada" : "Categoría no se pudo registrar";
+            } else {
+                $respuesta = $categoria->editar($idcategoria, $nombre, $descripcion);
+                echo $respuesta ? "Categoría actualizada" : "Categoría no se pudo actualizar";
+            }
+        } catch (mysqli_sql_exception $error) {
+            if ((int) $error->getCode() !== 1062) {
+                throw $error;
+            }
+
+            http_response_code(409);
+            echo "Ya existe una categoría con ese nombre";
         }
 
         break;

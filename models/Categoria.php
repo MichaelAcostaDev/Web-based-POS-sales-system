@@ -14,6 +14,17 @@ class Categoria
         return ejecutarConsulta($sql);
     }
 
+    public function nombreExiste($nombre, $idcategoria = null)
+    {
+        $sql = "SELECT idcategoria FROM categoria WHERE nombre = '$nombre'";
+
+        if ($idcategoria !== null) {
+            $sql .= " AND idcategoria <> '$idcategoria'";
+        }
+
+        return ejecutarConsultaUnica($sql) !== null;
+    }
+
     public function editar($idcategoria, $nombre, $descripcion)
     {
 

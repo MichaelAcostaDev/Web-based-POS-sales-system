@@ -93,8 +93,17 @@
         mostrarformulario(false);
         tabla.ajax.reload();
       },
+      error: function (xhr) {
+        if (xhr.status === 409) {
+          bootbox.alert(xhr.responseText);
+        } else {
+          console.error(xhr.responseText);
+          bootbox.alert("No se pudo guardar la categoría.");
+        }
+
+        $("#btnGuardar").prop("disabled", false);
+      },
     });
-    limpiar();
   }
 
   function mostrar(idcategoria) {

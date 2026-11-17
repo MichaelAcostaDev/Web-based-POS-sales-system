@@ -58,37 +58,32 @@ require_once __DIR__ . "/header.php";
                 </table>
               </div>
 
-
-
               <div class="card-body" id="formularioregistros">
-                <form name="formulario" id="formulario" method="POST">
+                <form iname="formulario" id="formulario" method="POST">
                   <div class="row">
                     <div class="col-sm-6">
-
+                      <!-- text input -->
                       <div class="form-group">
-                        <label for="nombre">Nombre:</label>
+                        <label>Nombre</label>
                         <input type="hidden" name="idcategoria" id="idcategoria">
-                        <input type="text" class="form-control" name="nombre" id="nombre"
-                          placeholder="Escribir nombre de la categoría" required>
+                        <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Escribir nombre" required>
                       </div>
                     </div>
                     <div class="col-sm-6">
                       <div class="form-group">
-                        <label for="descripcion">Descripción:</label>
-                        <input type="text" class="form-control" name="descripcion"
-                          id="descripcion" placeholder="Escribir descripción" required>
+                        <label>Descripción</label>
+                        <input type="text" class="form-control" name="descripcion" id="descripcion" placeholder="Escribir descripción" required>
                       </div>
                     </div>
 
+                    <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                      <button class="btn btn-primary" type="submit" id="btnGuardar"><i
+                          class="fa fa-save"></i> Guardar</button>
 
-                  </div>
+                      <button class="btn btn-danger" id="btnCancelar" type="button"><i
+                          class="fa fa-arrow-circle-left"></i> Cancelar</button>
+                    </div>
 
-                  <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                    <button class="btn btn-primary" type="submit" id="btnGuardar"><i
-                        class="fa fa-save"></i> Guardar</button>
-
-                    <button class="btn btn-danger" id="btnCancelar" type="button"><i
-                        class="fa fa-arrow-circle-left"></i> Cancelar</button>
                   </div>
                 </form>
               </div>
