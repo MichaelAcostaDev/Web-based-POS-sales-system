@@ -10,6 +10,12 @@
     $("#tablalistado").on("click", ".btnEditar", function () {
       mostrar($(this).data("id"));
     });
+    $("#tablalistado").on("click", ".btnDesactivar", function () {
+      desactivar($(this).data("id"));
+    });
+    $("#tablalistado").on("click", ".btnActivar", function () {
+      activar($(this).data("id"));
+    });
     mostrarformulario(false);
     listar();
 
@@ -104,6 +110,39 @@
         $("#idcategoria").val(data.idcategoria);
       },
     );
+  }
+
+  function desactivar(idcategoria) {
+    bootbox.confirm(
+      "¿Está seguro de desactivar la categoría?",
+      function (result) {
+        if (result) {
+          $.post(
+            "../ajax/categoria.php?op=desactivar",
+            { idcategoria: idcategoria },
+            function (e) {
+              bootbox.alert(e);
+              tabla.ajax.reload();
+            },
+          );
+        }
+      },
+    );
+  }
+
+  function activar(idcategoria) {
+    bootbox.confirm("¿Está seguro de activar la categoría?", function (result) {
+      if (result) {
+        $.post(
+          "../ajax/categoria.php?op=activar",
+          { idcategoria: idcategoria },
+          function (e) {
+            bootbox.alert(e);
+            tabla.ajax.reload();
+          },
+        );
+      }
+    });
   }
 
   init();

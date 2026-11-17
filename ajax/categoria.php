@@ -51,11 +51,17 @@ switch ($_GET["op"]) {
         $data = array();
 
         while ($resp = $respuesta->fetch_object()) {
+            $id = $resp->idcategoria;
+            $botonEditar = '<button type="button" class="btn btn-warning btnEditar" data-id="' . $id . '"><i class="fas fa-edit" aria-hidden="true"></i></button>';
+            $botonEstado = ($resp->condicion)
+                ? '<button type="button" class="btn btn-danger btnDesactivar" data-id="' . $id . '"><i class="fas fa-times-circle" aria-hidden="true"></i></button>'
+                : '<button type="button" class="btn btn-success btnActivar" data-id="' . $id . '"><i class="fas fa-check-circle" aria-hidden="true"></i></button>';
+
             $data[] = array(
-                "0" => '<button class="btn btn-warning btnEditar" data-id="' . $resp->idcategoria . '"><i class="fas fa-edit" aria-hidden="true"></i></button>',
+                "0" => $botonEditar . ' ' . $botonEstado,
                 "1" => $resp->nombre,
                 "2" => $resp->descripcion,
-                "3" => $resp->condicion,
+                "3" => ($resp->condicion) ? '<span class="badge bg-success">Activado</span>' : '<span class="badge bg-danger">Desactivado</span>'
             );
         }
 
