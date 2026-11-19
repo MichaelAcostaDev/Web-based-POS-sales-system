@@ -22,7 +22,7 @@ switch ($_GET["op"]) {
             $respuesta = $articulo->insertar($idcategoria, $codigo, $nombre, $stock, $descripcion, $imagen);
             echo $respuesta ? "Articulo registrada" : "Articulo no se pudo registrar";
         } else {
-            $respuesta = $articulo->editar($idcategoria, $codigo, $nombre, $stock, $descripcion, $imagen);
+            $respuesta = $articulo->editar($idarticulo, $idcategoria, $codigo, $nombre, $stock, $descripcion, $imagen);
             echo $respuesta ? "Articulo actualizada" : "Articulo no se pudo actualizar";
         }
 
