@@ -40,7 +40,9 @@ class Articulos
 
     public function listar()
     {
-        $sql = "SELECT * FROM articulo";
+        $sql = "SELECT articulo.*, categoria.nombre AS categoria
+                FROM articulo
+                LEFT JOIN categoria ON articulo.idcategoria = categoria.idcategoria";
         return ejecutarConsulta($sql);
     }
 

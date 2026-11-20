@@ -29,7 +29,7 @@ require_once __DIR__ . "/header.php";
                     <div class="col-md-12">
                         <div class="box">
                             <div class="box-header with-border">
-                                <h1 class="box-title">Categoría <button class="btn btn-success" id="btnagregar">
+                                <h1 class="box-title">Articulos <button class="btn btn-success" id="btnagregar">
                                         <i class="fa fa-plus-circle"></i>
                                         Agregar</button>
                                 </h1>
@@ -69,20 +69,56 @@ require_once __DIR__ . "/header.php";
                             <div class="card-body" id="formularioregistros">
                                 <form iname="formulario" id="formulario" method="POST">
                                     <div class="row">
+
                                         <div class="col-sm-6">
                                             <!-- text input -->
                                             <div class="form-group">
                                                 <label>Nombre</label>
-                                                <input type="hidden" name="idcategoria" id="idcategoria">
+                                                <input type="hidden" name="idarticulo" id="idarticulo">
                                                 <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Escribir nombre" required>
                                             </div>
                                         </div>
+
+                                        <div class="col-sm-6">
+                                            <!-- text input -->
+                                            <div class="form-group">
+                                                <label>Categoría</label>
+                                                <input type="text" class="form-control" name="idcategoria" id="idcategoria" placeholder="Escribir categoría" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <!-- text input -->
+                                            <div class="form-group">
+                                                <label>Stock</label>
+                                                <input type="text" class="form-control" name="stock" id="stock" placeholder="Escribir cantidad de stock" required>
+                                            </div>
+                                        </div>
+
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label>Descripción</label>
                                                 <input type="text" class="form-control" name="descripcion" id="descripcion" placeholder="Escribir descripción" required>
                                             </div>
                                         </div>
+
+                                        <div class="col-sm-6">
+                                            <!-- text input -->
+                                            <div class="form-group">
+                                                <label>Imagen</label>
+                                                <input type="file" class="form-control" name="imagen" id="imagen">
+                                                <input type="hidden" name="imagenactual" id="imagenactual">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <!-- text input -->
+                                            <div class="form-group">
+                                                <label>Codigo</label>
+                                                <input type="text" class="form-control" name="codigo" id="codigo" placeholder="Escribir código del artículo" required>
+                                            </div>
+                                        </div>
+
 
                                         <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                             <button class="btn btn-primary" type="submit" id="btnGuardar"><i

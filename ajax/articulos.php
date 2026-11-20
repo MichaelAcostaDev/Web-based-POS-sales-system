@@ -68,8 +68,7 @@ switch ($_GET["op"]) {
                 "3" => $resp->codigo,
                 "4" => $resp->stock,
                 "5" => "<img src ='../files/articulos/" . $resp->imagen . "' height = '50px' width = '50'>",
-                "6" => $resp->descripcion,
-                "7" => ($resp->condicion) ? '<span class="badge bg-success">Activado</span>' : '<span class="badge bg-danger">Desactivado</span>'
+                "6" => ($resp->condicion) ? '<span class="badge bg-success">Activado</span>' : '<span class="badge bg-danger">Desactivado</span>'
             );
         }
 
