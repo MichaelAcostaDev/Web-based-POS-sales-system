@@ -83,7 +83,10 @@ require_once __DIR__ . "/header.php";
                                             <!-- text input -->
                                             <div class="form-group">
                                                 <label>Categoría</label>
-                                                <input type="text" class="form-control" name="idcategoria" id="idcategoria" placeholder="Escribir categoría" required>
+                                                <select class="form-control" name="idcategoria" id="idcategoria" required>
+                                                    <option value="-- Seleccionar categoría --" disabled selected></option>
+                                                    <!-- Opciones de categoría -->
+                                                </select>
                                             </div>
                                         </div>
 

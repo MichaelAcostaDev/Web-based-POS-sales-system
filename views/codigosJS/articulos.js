@@ -28,7 +28,12 @@
   function limpiar() {
     $("#nombre").val("");
     $("#descripcion").val("");
-    $("#idcategoria").val("");
+    $("#imagenmuestra").attr("src", "");
+    $("#imagenactual").val("");
+    $("#print").hide();
+    $("#idarticulo").val("");
+    $("#codigo").val("");
+    $("#stock").val("");
   }
 
   // Muestra el formulario de registro
@@ -114,9 +119,16 @@
       function (data, status) {
         data = JSON.parse(data);
         mostrarformulario(true);
+
+        $("#idcategoria").val(data.idcategoria);
+        $("#idcategoria").selectpicker("refresh");
+        $("#codigo").val(data.codigo);
         $("#nombre").val(data.nombre);
         $("#descripcion").val(data.descripcion);
-        $("#idcategoria").val(data.idcategoria);
+        $("#stock").val(data.stock);
+        $("#imagenmuestra").show();
+        $("#imagenmuestra").attr("src", "../files/articulos/" + data.imagen);
+        $("#imagenactual").val(data.imagen);
       },
     );
   }
