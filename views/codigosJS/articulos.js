@@ -1,12 +1,18 @@
 //iife
 (function () {
   let tabla;
+  let categoriasCargadas;
+  let solicitudEdicion = 0;
 
   function init() {
     $("#btnagregar").on("click", function () {
+      solicitudEdicion++;
       mostrarformulario(true);
     });
-    $("#btnCancelar").on("click", cancelarformulario);
+    $("#btnCancelar").on("click", function () {
+      solicitudEdicion++;
+      cancelarformulario();
+    });
     $("#tablalistado").on("click", ".btnEditar", function () {
       mostrar($(this).data("id"));
     });
@@ -22,6 +28,18 @@
     $("#formulario").on("submit", function (e) {
       guardaryeditar(e);
     });
+
+    // Cargamos los items al select categoria
+    categoriasCargadas = $.post("../ajax/articulos.php?op=selectCategoria")
+      .done(function (opciones) {
+        $("#idcategoria").html(opciones);
+      })
+      .fail(function (xhr) {
+        console.error(xhr.responseText);
+        bootbox.alert("No se pudieron cargar las categorías.");
+      });
+
+    $("#imagenNuestra").hide();
   }
 
   // Limpiar los campos del formulario como nombre, descripción e idcategoria de forma automática
@@ -34,6 +52,7 @@
     $("#idarticulo").val("");
     $("#codigo").val("");
     $("#stock").val("");
+    $("#idcategoria").val("");
   }
 
   // Muestra el formulario de registro
@@ -111,36 +130,57 @@
     });
   }
 
-  function mostrar(idcategoria) {
-    $.post(
-      "../ajax/articulos.php?op=mostrar",
-      { idcategoria: idcategoria },
+  function mostrar(idarticulo) {
+    const solicitudActual = ++solicitudEdicion;
 
-      function (data, status) {
-        data = JSON.parse(data);
+    $.when(
+      categoriasCargadas,
+      $.ajax({
+        url: "../ajax/articulos.php?op=mostrar",
+        type: "POST",
+        data: { idarticulo: idarticulo },
+        dataType: "json",
+      }),
+    )
+      .done(function (_, articulo) {
+        if (solicitudActual !== solicitudEdicion) {
+          return;
+        }
+
+        const data = articulo[0];
+        if (!data || !data.idarticulo) {
+          bootbox.alert("No se encontró el artículo solicitado.");
+          return;
+        }
+
         mostrarformulario(true);
 
+        $("#idarticulo").val(data.idarticulo);
         $("#idcategoria").val(data.idcategoria);
-        $("#idcategoria").selectpicker("refresh");
         $("#codigo").val(data.codigo);
         $("#nombre").val(data.nombre);
         $("#descripcion").val(data.descripcion);
         $("#stock").val(data.stock);
-        $("#imagenmuestra").show();
-        $("#imagenmuestra").attr("src", "../files/articulos/" + data.imagen);
         $("#imagenactual").val(data.imagen);
-      },
-    );
+      })
+      .fail(function (xhr) {
+        if (solicitudActual !== solicitudEdicion) {
+          return;
+        }
+
+        console.error(xhr.responseText);
+        bootbox.alert("No se pudieron cargar los datos del artículo.");
+      });
   }
 
-  function desactivar(idcategoria) {
+  function desactivar(idarticulo) {
     bootbox.confirm(
       "¿Está seguro de desactivar el artículo?",
       function (result) {
         if (result) {
           $.post(
             "../ajax/articulos.php?op=desactivar",
-            { idcategoria: idcategoria },
+            { idarticulo: idarticulo },
             function (e) {
               bootbox.alert(e);
               tabla.ajax.reload();
@@ -151,12 +191,12 @@
     );
   }
 
-  function activar(idcategoria) {
-    bootbox.confirm("¿Está seguro de activar la categoría?", function (result) {
+  function activar(idarticulo) {
+    bootbox.confirm("¿Está seguro de activar el artículo?", function (result) {
       if (result) {
         $.post(
           "../ajax/articulos.php?op=activar",
-          { idcategoria: idcategoria },
+          { idarticulo: idarticulo },
           function (e) {
             bootbox.alert(e);
             tabla.ajax.reload();

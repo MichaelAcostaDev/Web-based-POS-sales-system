@@ -84,8 +84,7 @@ require_once __DIR__ . "/header.php";
                                             <div class="form-group">
                                                 <label>Categoría</label>
                                                 <select class="form-control" name="idcategoria" id="idcategoria" required>
-                                                    <option value="-- Seleccionar categoría --" disabled selected></option>
-                                                    <!-- Opciones de categoría -->
+                                                    <option value="">-- Seleccionar categoría --</option>
                                                 </select>
                                             </div>
                                         </div>

@@ -58,4 +58,10 @@ class Categoria
         $sql = "SELECT * FROM categoria";
         return ejecutarConsulta($sql);
     }
+
+    public function select()
+    {
+        $sql = "SELECT idcategoria, nombre FROM categoria WHERE condicion = '1' ORDER BY nombre";
+        return ejecutarConsulta($sql);
+    }
 }
