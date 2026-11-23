@@ -17,13 +17,22 @@ $imagen = isset($_POST["imagen"]) ? limpiarCadena($_POST["imagen"]) : '';
 switch ($_GET["op"]) {
     case 'guardarEditar':
 
+        if (!file_exists($_FILES['imagen']['tmp_name']) || !is_uploaded_file($_FILES['imagen']['tmp_name'])) {
+            $imagen = $_POST["imagenactual"];
+        } else {
+            $ext = explode(".", $_FILES["imagen"]["name"]);
+            if ($_FILES['imagen']['type'] == "image/jpg" || $_FILES['imagen']['type'] == "image/jpeg" || $_FILES['imagen']['type'] == "image/png") {
+                $imagen = round(microtime(true)) . '.' . end($ext);
+                move_uploaded_file($_FILES["imagen"]["tmp_name"], "../files/articulos/" . $imagen);
+            }
+        }
 
         if (empty($idarticulo)) {
             $respuesta = $articulo->insertar($idcategoria, $codigo, $nombre, $stock, $descripcion, $imagen);
-            echo $respuesta ? "Articulo registrada" : "Articulo no se pudo registrar";
+            echo $respuesta ? "Articulo registrado" : "Articulo no se pudo registrar";
         } else {
             $respuesta = $articulo->editar($idarticulo, $idcategoria, $codigo, $nombre, $stock, $descripcion, $imagen);
-            echo $respuesta ? "Articulo actualizada" : "Articulo no se pudo actualizar";
+            echo $respuesta ? "Articulo actualizado" : "Articulo no se pudo actualizar";
         }
 
         break;
