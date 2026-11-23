@@ -162,6 +162,7 @@
         $("#descripcion").val(data.descripcion);
         $("#stock").val(data.stock);
         $("#imagenactual").val(data.imagen);
+        generarbarcode();
       })
       .fail(function (xhr) {
         if (solicitudActual !== solicitudEdicion) {
@@ -204,6 +205,13 @@
         );
       }
     });
+  }
+
+  function generarbarcode() {
+    let codigo = $("#codigo").val();
+    JsBarcode("#barcode", codigo);
+
+    $("#print").show();
   }
 
   init();

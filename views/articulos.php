@@ -116,21 +116,25 @@ require_once __DIR__ . "/header.php";
                                         <div class="col-sm-6">
                                             <!-- text input -->
                                             <div class="form-group">
-                                                <label>Codigo</label>
-                                                <input type="text" class="form-control" name="codigo" id="codigo" placeholder="Escribir código del artículo" required>
+                                                <label>Codigo </label>
+                                                <input type="text" class="form-control" name="codigo" id="codigo" placeholder="Escribir código del artículo" required> <br>
+                                                <button class="btn btn-success" type="button" onclick="generarbarcode()"><i class="fa fa-barcode"></i> Generar Código</button>
+
+                                                <div id="print">
+                                                    <svg id="barcode"></svg>
+                                                </div>
                                             </div>
+
+
+                                            <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <button class="btn btn-primary" type="submit" id="btnGuardar"><i
+                                                        class="fa fa-save"></i> Guardar</button>
+
+                                                <button class="btn btn-danger" id="btnCancelar" type="button"><i
+                                                        class="fa fa-arrow-circle-left"></i> Cancelar</button>
+                                            </div>
+
                                         </div>
-
-
-                                        <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                            <button class="btn btn-primary" type="submit" id="btnGuardar"><i
-                                                    class="fa fa-save"></i> Guardar</button>
-
-                                            <button class="btn btn-danger" id="btnCancelar" type="button"><i
-                                                    class="fa fa-arrow-circle-left"></i> Cancelar</button>
-                                        </div>
-
-                                    </div>
                                 </form>
                             </div>
 
