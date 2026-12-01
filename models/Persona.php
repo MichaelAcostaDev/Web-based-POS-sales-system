@@ -53,7 +53,7 @@ class Persona
 
     public function listarc()
     {
-        $sql = "SELECT * FROM persona WHERE tipo_persona = 'Clientes'";
+        $sql = "SELECT * FROM persona WHERE tipo_persona = 'Cliente'";
         return ejecutarConsulta($sql);
     }
 }
