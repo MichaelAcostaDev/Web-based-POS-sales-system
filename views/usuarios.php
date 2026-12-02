@@ -29,7 +29,7 @@ require_once __DIR__ . "/header.php";
                     <div class="col-md-12">
                         <div class="box">
                             <div class="box-header with-border">
-                                <h1 class="box-title">Articulos <button class="btn btn-success" id="btnagregar">
+                                <h1 class="box-title">Usuarios <button class="btn btn-success" id="btnagregar">
                                         <i class="fa fa-plus-circle"></i>
                                         Agregar</button>
                                 </h1>
@@ -44,9 +44,11 @@ require_once __DIR__ . "/header.php";
                                     <thead>
                                         <th>Opciones</th>
                                         <th>Nombre</th>
-                                        <th>Categoria</th>
-                                        <th>Codigo</th>
-                                        <th>Stock</th>
+                                        <th>Documento</th>
+                                        <th>Numero</th>
+                                        <th>Telefono</th>
+                                        <th>Email</th>
+                                        <th>Login</th>
                                         <th>Imagen</th>
                                         <th>Estado</th>
                                     </thead>
@@ -57,9 +59,11 @@ require_once __DIR__ . "/header.php";
                                     <tfoot>
                                         <th>Opciones</th>
                                         <th>Nombre</th>
-                                        <th>Categoria</th>
-                                        <th>Codigo</th>
-                                        <th>Stock</th>
+                                        <th>Documento</th>
+                                        <th>Numero</th>
+                                        <th>Telefono</th>
+                                        <th>Email</th>
+                                        <th>Login</th>
                                         <th>Imagen</th>
                                         <th>Estado</th>
                                     </tfoot>
@@ -74,7 +78,7 @@ require_once __DIR__ . "/header.php";
                                             <!-- text input -->
                                             <div class="form-group">
                                                 <label>Nombre</label>
-                                                <input type="hidden" name="idarticulo" id="idarticulo">
+                                                <input type="hidden" name="idusuario" id="idusuario">
                                                 <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Escribir nombre" required>
                                             </div>
                                         </div>
@@ -82,9 +86,12 @@ require_once __DIR__ . "/header.php";
                                         <div class="col-sm-6">
                                             <!-- text input -->
                                             <div class="form-group">
-                                                <label>Categoría</label>
-                                                <select class="form-control" name="idcategoria" id="idcategoria" required>
-                                                    <option value="">-- Seleccionar categoría --</option>
+                                                <label>Tipo de Documento</label>
+                                                <select class="form-control" name="tipo_documento" id="tipo_documento" required>
+                                                    <option value="" selected disabled>-- Seleccionar tipo de documento --</option>
+                                                    <option value="DNI">DNI</option>
+                                                    <option value="RUC">RUC</option>
+                                                    <option value="Cedula">Cedula</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -92,60 +99,92 @@ require_once __DIR__ . "/header.php";
                                         <div class="col-sm-6">
                                             <!-- text input -->
                                             <div class="form-group">
-                                                <label>Stock</label>
-                                                <input type="text" class="form-control" name="stock" id="stock" placeholder="Escribir cantidad de stock" required>
+                                                <label>Numero de Documento</label>
+                                                <input type="text" class="form-control" name="num_documento" id="num_documento" placeholder="Escribir numero de documento" required>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label>Descripción</label>
-                                                <input type="text" class="form-control" name="descripcion" id="descripcion" placeholder="Escribir descripción" required>
+                                                <label>Dirección</label>
+                                                <input type="text" class="form-control" name="direccion" id="direccion" placeholder="Escribir dirección" required>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6">
-                                            <!-- text input -->
                                             <div class="form-group">
-                                                <label>Imagen</label>
-                                                <input type="file" class="form-control" name="imagen" id="imagen">
-                                                <input type="hidden" name="imagenactual" id="imagenactual">
+                                                <label>Telefono</label>
+                                                <input type="text" class="form-control" name="telefono" id="telefono" placeholder="Escribir telefono" required>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6">
-                                            <!-- text input -->
                                             <div class="form-group">
-                                                <label>Codigo </label>
-                                                <input type="text" class="form-control" name="codigo" id="codigo" placeholder="Escribir código del artículo" required> <br>
-                                                <button class="btn btn-success" type="button" onclick="generarbarcode()"><i class="fa fa-barcode"></i> Generar Código</button>
-
-                                                <div id="print">
-                                                    <svg id="barcode"></svg>
-                                                </div>
+                                                <label>E-Mail</label>
+                                                <input type="email" class="form-control" name="email" id="email" placeholder="Escribir e-mail" required>
                                             </div>
-
-
-                                            <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                                <button class="btn btn-primary" type="submit" id="btnGuardar"><i
-                                                        class="fa fa-save"></i> Guardar</button>
-
-                                                <button class="btn btn-danger" id="btnCancelar" type="button"><i
-                                                        class="fa fa-arrow-circle-left"></i> Cancelar</button>
-                                            </div>
-
                                         </div>
-                                </form>
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Cargo</label>
+                                                <input type="text" class="form-control" name="cargo" id="cargo" placeholder="Escribir cargo" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Login</label>
+                                                <input type="text" class="form-control" name="login" id="login" placeholder="Escribir login" maxlength="20" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Clave</label>
+                                                <input type="password" class="form-control" name="clave" id="clave" placeholder="Escribir clave" maxlength="20" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Permisos</label>
+                                            <ul style="list-style: none;" id="permisos">
+                                                <!-- Completar con JavaScript para mostrar los permisos disponibles y permitir la selección de los mismos. -->
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <!-- text input -->
+                                        <div class="form-group">
+                                            <label>Imagen</label>
+                                            <input type="file" class="form-control" name="imagen" id="imagen">
+                                            <input type="hidden" name="imagenactual" id="imagenactual">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <button class="btn btn-primary" type="submit" id="btnGuardar"><i
+                                                class="fa fa-save"></i> Guardar</button>
+
+                                        <button class="btn btn-danger" id="btnCancelar" type="button"><i
+                                                class="fa fa-arrow-circle-left"></i> Cancelar</button>
+                                    </div>
+
                             </div>
+                            </form>
+                        </div>
 
-                            <!--Fin centro -->
-                        </div><!-- /.box -->
-                    </div><!-- /.col -->
-                </div><!-- /.row -->
-            </section><!-- /.content -->
+                        <!--Fin centro -->
+                    </div><!-- /.box -->
+                </div><!-- /.col -->
+        </div><!-- /.row -->
+        </section><!-- /.content -->
 
 
-        </div>
+    </div>
 
 
     </div>

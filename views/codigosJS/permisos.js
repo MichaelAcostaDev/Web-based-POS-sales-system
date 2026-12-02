@@ -5,7 +5,6 @@
   let solicitudEdicion = 0;
 
   function init() {
-    mostrarformulario(false);
     listar();
   }
 
@@ -35,7 +34,7 @@
       buttons: ["copyHtml5", "excelHtml5", "csvHtml5", "pdf"],
 
       ajax: {
-        url: "../ajax/permisos.php?op=listar",
+        url: "../ajax/permiso.php?op=listar",
         type: "get",
         dataType: "json",
         error: function (e) {
