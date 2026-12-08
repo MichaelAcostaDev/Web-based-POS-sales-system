@@ -154,10 +154,14 @@
         $("#nombre").val(data.nombre);
         $("#num_documento").val(data.num_documento);
         $("#tipo_documento").val(data.tipo_documento);
-        // $("#tipo_documento").selectpicker("refresh");
-        $("#direccion").val(data.direccion);
         $("#telefono").val(data.telefono);
         $("#email").val(data.email);
+        $("#cargo").val(data.cargo);
+        $("#login").val(data.login);
+        $("#clave").val(data.clave);
+        $("#imagenmuestra").show();
+        $("#imagenmuestra").attr("src", "../files/usuarios/" + data.imagen);
+        $("#imagenactual").val(data.imagen);
         $("#idusuario").val(data.idusuario);
       })
       .fail(function (xhr) {
