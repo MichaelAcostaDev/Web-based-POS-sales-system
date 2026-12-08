@@ -193,7 +193,7 @@ require_once __DIR__ . "/header.php";
     ?>
 
     <!-- DataTables  & Plugins -->
-    <script src="../views/codigosJS/articulos.js"></script>
+    <script src="../views/codigosJS/usuarios.js"></script>
 
 
 </body>
