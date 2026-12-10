@@ -8,10 +8,16 @@ class Usuario
     public function __construct() {}
 
 
-    public function insertar($nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email, $cargo, $login, $clave, $imagen, $permisos)
+    public function insertar($nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email, $cargo, $login, $clavehash, $imagen, $permisos)
     {
-        $sql = "INSERT INTO usuario (nombre, tipo_documento, num_documento, direccion, telefono, email, cargo, login, clave, imagen, permisos) VALUES ('$nombre', '$tipo_documento', '$num_documento', '$direccion', '$telefono', '$email', '$cargo', '$login', '$clave', '$imagen', '$permisos', '1')";
-        return ejecutarConsulta($sql);
+        $sql = "INSERT INTO usuario (nombre, tipo_documento, num_documento, direccion, telefono, email, cargo, login, clave, imagen, condicion) VALUES ('$nombre', '$tipo_documento', '$num_documento', '$direccion', '$telefono', '$email', '$cargo', '$login', '$clavehash', '$imagen', '1')";
+        $idusuarioNuevo = ejecutarConsulta_retornarID($sql);
+
+        if (!$idusuarioNuevo) {
+            return false;
+        }
+
+        return $this->guardarPermisos($idusuarioNuevo, $permisos);
     }
 
     public function nombreExiste($nombre, $idusuario = null)
@@ -25,20 +31,38 @@ class Usuario
         return ejecutarConsultaUnica($sql) !== null;
     }
 
-    public function editar($idusuario, $nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email, $cargo, $login, $clave, $imagen, $permisos)
+    public function editar($idusuario, $nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email, $cargo, $login, $clavehash, $imagen, $permisos)
     {
 
-        $sql = "UPDATE usuario SET nombre = '$nombre', tipo_documento = '$tipo_documento', num_documento = '$num_documento', direccion = '$direccion', telefono = '$telefono', email = '$email', cargo = '$cargo', login = '$login', clave = '$clave', imagen = '$imagen', permisos = '$permisos' WHERE idusuario = '$idusuario'";
-        return ejecutarConsulta($sql);
+        $sql = "UPDATE usuario SET nombre = '$nombre', tipo_documento = '$tipo_documento', num_documento = '$num_documento', direccion = '$direccion', telefono = '$telefono', email = '$email', cargo = '$cargo', login = '$login', imagen = '$imagen'";
+        if ($clavehash !== null) {
+            $sql .= ", clave = '$clavehash'";
+        }
+        $sql .= " WHERE idusuario = '$idusuario'";
+
+        if (!ejecutarConsulta($sql)) {
+            return false;
+        }
+
+        $sql_delete = "DELETE FROM usuario_permiso WHERE idusuario = '$idusuario'";
+        if (!ejecutarConsulta($sql_delete)) {
+            return false;
+        }
+
+        return $this->guardarPermisos($idusuario, $permisos);
     }
 
-    /*
-        public function eliminar($idusuario)
-        {
-            $sql = "DELETE FROM usuario WHERE idusuario = '$idusuario'";
-            return ejecutarConsulta($sql);
+    private function guardarPermisos($idusuario, array $permisos)
+    {
+        foreach ($permisos as $idpermiso) {
+            $sql = "INSERT INTO usuario_permiso(idusuario, idpermiso) VALUES('$idusuario', '$idpermiso')";
+            if (!ejecutarConsulta($sql)) {
+                return false;
+            }
         }
-    */
+
+        return true;
+    }
 
     public function activar($idusuario)
     {
@@ -52,9 +76,45 @@ class Usuario
         return ejecutarConsulta($sql);
     }
 
+    public function eliminar($idusuario)
+    {
+        global $conexion;
+
+        $conexion->begin_transaction();
+
+        try {
+            if (!ejecutarConsulta("DELETE FROM usuario_permiso WHERE idusuario = '$idusuario'")) {
+                $conexion->rollback();
+                return false;
+            }
+
+            if (!ejecutarConsulta("DELETE FROM usuario WHERE idusuario = '$idusuario'")) {
+                $conexion->rollback();
+                return false;
+            }
+
+            if ($conexion->affected_rows === 0) {
+                $conexion->rollback();
+                return false;
+            }
+
+            $conexion->commit();
+            return true;
+        } catch (Throwable $error) {
+            $conexion->rollback();
+            throw $error;
+        }
+    }
+
     public function mostrar($idusuario)
     {
-        $sql = "SELECT * FROM usuario WHERE idusuario = '$idusuario'";
+        $sql = "SELECT idusuario, nombre, tipo_documento, num_documento, direccion, telefono, email, cargo, login, imagen FROM usuario WHERE idusuario = '$idusuario'";
+        return ejecutarConsultaUnica($sql);
+    }
+
+    public function mostrarDetalle($idusuario)
+    {
+        $sql = "SELECT idusuario, nombre, tipo_documento, num_documento, direccion, telefono, email, cargo, login, imagen, condicion FROM usuario WHERE idusuario = '$idusuario'";
         return ejecutarConsultaUnica($sql);
     }
 

@@ -16,11 +16,17 @@
     $("#tablalistado").on("click", ".btnEditar", function () {
       mostrar($(this).data("id"));
     });
+    $("#tablalistado").on("click", ".btnMostrar", function () {
+      mostrarDetalle($(this).data("id"));
+    });
     $("#tablalistado").on("click", ".btnDesactivar", function () {
       desactivar($(this).data("id"));
     });
     $("#tablalistado").on("click", ".btnActivar", function () {
       activar($(this).data("id"));
+    });
+    $("#tablalistado").on("click", ".btnEliminar", function () {
+      eliminar($(this).data("id"));
     });
     mostrarformulario(false);
     listar();
@@ -54,6 +60,7 @@
   // Muestra el formulario de registro
   function mostrarformulario(x) {
     limpiar();
+    $("#clave").prop("required", true).attr("placeholder", "Escribir clave");
 
     if (x) {
       $("#listadoregistros").hide();
@@ -82,7 +89,7 @@
       buttons: ["copyHtml5", "excelHtml5", "csvHtml5", "pdf"],
 
       ajax: {
-        url: "../ajax/usuarios.php?op=listarp",
+        url: "../ajax/usuarios.php?op=listar",
         type: "get",
         dataType: "json",
         error: function (e) {
@@ -114,11 +121,11 @@
         tabla.ajax.reload();
       },
       error: function (xhr) {
-        if (xhr.status === 409) {
+        if (xhr.status === 400 || xhr.status === 409) {
           bootbox.alert(xhr.responseText);
         } else {
           console.error(xhr.responseText);
-          bootbox.alert("No se pudo guardar el artículo.");
+          bootbox.alert("No se pudo guardar el usuario.");
         }
 
         $("#btnGuardar").prop("disabled", false);
@@ -158,7 +165,9 @@
         $("#email").val(data.email);
         $("#cargo").val(data.cargo);
         $("#login").val(data.login);
-        $("#clave").val(data.clave);
+        $("#clave")
+          .prop("required", false)
+          .attr("placeholder", "Dejar vacío para conservar la clave");
         $("#imagenmuestra").show();
         $("#imagenmuestra").attr("src", "../files/usuarios/" + data.imagen);
         $("#imagenactual").val(data.imagen);
@@ -178,6 +187,58 @@
     });
   }
 
+  function mostrarDetalle(idusuario) {
+    $.ajax({
+      url: "../ajax/usuarios.php?op=detalle",
+      type: "POST",
+      data: { idusuario: idusuario },
+      dataType: "json",
+    })
+      .done(function (data) {
+        if (!data || !data.idusuario) {
+          bootbox.alert("No se encontró el usuario solicitado.");
+          return;
+        }
+
+        const escaparHtml = function (valor) {
+          return $("<div>").text(valor == null ? "" : String(valor)).html();
+        };
+        const filas = [
+          ["Nombre", data.nombre],
+          ["Documento", [data.tipo_documento, data.num_documento].filter(Boolean).join(" ")],
+          ["Dirección", data.direccion],
+          ["Teléfono", data.telefono],
+          ["Correo electrónico", data.email],
+          ["Cargo", data.cargo],
+          ["Login", data.login],
+          ["Estado", String(data.condicion) === "1" ? "Activado" : "Desactivado"],
+        ]
+          .map(function ([etiqueta, valor]) {
+            return `<tr><th scope="row">${etiqueta}</th><td>${escaparHtml(valor || "No disponible")}</td></tr>`;
+          })
+          .join("");
+        const imagen = data.imagen
+          ? `<p class="text-center"><img src="../files/usuarios/${escaparHtml(encodeURIComponent(data.imagen))}" alt="Imagen de ${escaparHtml(data.nombre)}" style="max-width: 120px; max-height: 120px;"></p>`
+          : "";
+
+        bootbox.dialog({
+          title: "Detalles del usuario",
+          size: "large",
+          message: `${imagen}<table class="table table-sm table-bordered mb-0"><tbody>${filas}</tbody></table>`,
+          buttons: {
+            cerrar: {
+              label: "Cerrar",
+              className: "btn-secondary",
+            },
+          },
+        });
+      })
+      .fail(function (xhr) {
+        console.error(xhr.responseText);
+        bootbox.alert("No se pudieron cargar los datos del usuario.");
+      });
+  }
+
   function desactivar(idusuario) {
     bootbox.confirm(
       "¿Está seguro de desactivar el usuario?",
@@ -189,8 +250,11 @@
             function (e) {
               bootbox.alert(e);
               tabla.ajax.reload();
-            },
-          );
+            }
+          ).fail(function (xhr) {
+            console.error(xhr.responseText);
+            bootbox.alert("No se pudo desactivar el usuario.");
+          });
         }
       },
     );
@@ -205,10 +269,36 @@
           function (e) {
             bootbox.alert(e);
             tabla.ajax.reload();
-          },
-        );
+          }
+        ).fail(function (xhr) {
+          console.error(xhr.responseText);
+          bootbox.alert("No se pudo activar el usuario.");
+        });
       }
     });
+  }
+
+  function eliminar(idusuario) {
+    bootbox.confirm(
+      "¿Está seguro de eliminar este usuario? Esta acción no se puede deshacer.",
+      function (result) {
+        if (result) {
+          $.post("../ajax/usuarios.php?op=eliminar", { idusuario: idusuario })
+            .done(function (respuesta) {
+              bootbox.alert(respuesta);
+              tabla.ajax.reload();
+            })
+            .fail(function (xhr) {
+              console.error(xhr.responseText);
+              bootbox.alert(
+                xhr.status === 409
+                  ? xhr.responseText
+                  : "No se pudo eliminar el usuario.",
+              );
+            });
+        }
+      },
+    );
   }
 
   init();
