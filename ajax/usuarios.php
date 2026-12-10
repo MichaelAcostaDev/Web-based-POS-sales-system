@@ -31,7 +31,7 @@ switch ($_GET["op"]) {
 
         if ($usuario->nombreExiste($nombre, empty($idusuario) ? null : $idusuario)) {
             http_response_code(409);
-            echo "Ya existe esta usuario con ese nombre";
+            echo "Ya existe un usuario con este nombre";
             break;
         }
 
@@ -49,7 +49,7 @@ switch ($_GET["op"]) {
             }
 
             http_response_code(409);
-            echo "Ya existe una usuario con ese nombre";
+            echo "Ya existe un usuario con este nombre";
         }
 
         break;
