@@ -196,8 +196,8 @@ switch ($_GET["op"]) {
             while ($per = $marcados->fetch_object()) {
                 array_push($valores, $per->idpermiso);
             }
+            echo json_encode($valores);
         }
 
-        echo json_encode($valores);
         break;
 }
