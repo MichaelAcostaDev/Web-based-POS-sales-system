@@ -170,4 +170,34 @@ switch ($_GET["op"]) {
         }
 
         break;
+
+    case 'verificar':
+
+        $login = $_POST['login'];
+        $clave = $_POST['clave'];
+
+        $clavehash = hash('sha256', $clave);
+
+        $respuesta = $usuario->verificar($login, $clavehash);
+
+        $fetch = $respuesta->fetch_object();
+
+        if (isset($fetch)) {
+            session_start();
+            $_SESSION['idusuario'] = $fetch->idusuario;
+            $_SESSION['nombre'] = $fetch->nombre;
+            $_SESSION['imagen'] = $fetch->imagen;
+            $_SESSION['login'] = $fetch->login;
+
+            $marcados = $usuario->listarMarcados($fetch->idusuario);
+
+            $valores = array();
+
+            while ($per = $marcados->fetch_object()) {
+                array_push($valores, $per->idpermiso);
+            }
+        }
+
+        echo json_encode($valores);
+        break;
 }
