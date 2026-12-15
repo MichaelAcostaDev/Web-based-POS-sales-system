@@ -1,21 +1,30 @@
 $("#formularioLogin").submit(function (e) {
   e.preventDefault();
 
-  let login = $("#login").val();
+  let login = $("#login").val().trim();
   let clave = $("#clave").val();
 
-  $.post(
-    "../ajax/usuarios.php?op=verificar",
-    { login: login, clave: clave },
-    function (data) {
-      if (data != "null") {
-        $(location).attr("href", "categorias.php");
-      } else {
-        bootBox.alert({
-          message: "Usuario y/o Password incorrectos",
-          size: "small",
-        });
+  $.ajax({
+    url: "../ajax/usuarios.php?op=verificar",
+    method: "POST",
+    dataType: "json",
+    data: { login: login, clave: clave },
+    success: function (data) {
+      if (Array.isArray(data)) {
+        window.location.href = "categorias.php";
+        return;
       }
+
+      bootbox.alert({
+        message: "Usuario y/o Password incorrectos",
+        size: "small",
+      });
     },
-  );
+    error: function () {
+      bootbox.alert({
+        message: "No se pudo verificar el usuario",
+        size: "small",
+      });
+    },
+  });
 });

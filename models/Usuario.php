@@ -133,7 +133,27 @@ class Usuario
     // Verificar si el usuario y la contraseña son correctos
     public function verificar($login, $clave)
     {
-        $sql = "SELECT idusuario, nombre, tipo_documento, num_documento, telefono, email, cargo, imagen, login FROM usuario WHERE login = '$login' AND clave = '$clave' AND condicion = '1'";
-        return ejecutarConsulta($sql);
+        $sql = "SELECT idusuario, nombre, tipo_documento, num_documento, telefono, email, cargo, imagen, login, clave FROM usuario WHERE (login = '$login' OR email = '$login') AND condicion = '1'";
+        $respuesta = ejecutarConsulta($sql);
+
+        if (!$respuesta) {
+            return null;
+        }
+
+        $usuario = $respuesta->fetch_object();
+
+        if (!$usuario) {
+            return null;
+        }
+
+        $claveValida = password_verify($clave, $usuario->clave)
+            || hash_equals($usuario->clave, hash('sha256', $clave));
+
+        if (!$claveValida) {
+            return null;
+        }
+
+        unset($usuario->clave);
+        return $usuario;
     }
 }

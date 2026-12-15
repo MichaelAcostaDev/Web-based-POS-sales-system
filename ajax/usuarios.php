@@ -173,14 +173,12 @@ switch ($_GET["op"]) {
 
     case 'verificar':
 
-        $login = $_POST['login'];
-        $clave = $_POST['clave'];
+        header('Content-Type: application/json');
 
-        $clavehash = hash('sha256', $clave);
+        $login = isset($_POST['login']) ? limpiarCadena($_POST['login']) : '';
+        $clave = isset($_POST['clave']) ? (string) $_POST['clave'] : '';
 
-        $respuesta = $usuario->verificar($login, $clavehash);
-
-        $fetch = $respuesta->fetch_object();
+        $fetch = $usuario->verificar($login, $clave);
 
         if (isset($fetch)) {
             session_start();
@@ -197,6 +195,8 @@ switch ($_GET["op"]) {
                 array_push($valores, $per->idpermiso);
             }
             echo json_encode($valores);
+        } else {
+            echo json_encode(null);
         }
 
         break;
