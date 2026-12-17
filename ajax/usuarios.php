@@ -199,5 +199,15 @@ switch ($_GET["op"]) {
             echo json_encode(null);
         }
 
+        in_array(1, $valores) ? $_SESSION['escritorio'] = 1 : $_SESSION['escritorio'] = 0;
+        in_array(2, $valores) ? $_SESSION['almacen'] = 1 : $_SESSION['almacen'] = 0;
+        in_array(3, $valores) ? $_SESSION['compras'] = 1 : $_SESSION['compras'] = 0;
+        in_array(4, $valores) ? $_SESSION['ventas'] = 1 : $_SESSION['ventas'] = 0;
+        in_array(5, $valores) ? $_SESSION['acceso'] = 1 : $_SESSION['acceso'] = 0;
+        in_array(6, $valores) ? $_SESSION['consulasc'] = 1 : $_SESSION['consulasc'] = 0;
+        in_array(7, $valores) ? $_SESSION['consulasv'] = 1 : $_SESSION['consulasv'] = 0;
+
+        echo json_encode($fetch);
+
         break;
 }
