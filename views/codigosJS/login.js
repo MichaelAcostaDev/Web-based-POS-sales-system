@@ -10,7 +10,7 @@ $("#formularioLogin").submit(function (e) {
     dataType: "json",
     data: { login: login, clave: clave },
     success: function (data) {
-      if (Array.isArray(data)) {
+      if (data && data.ok) {
         window.location.href = "categorias.php";
         return;
       }

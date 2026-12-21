@@ -180,7 +180,7 @@ switch ($_GET["op"]) {
 
         $fetch = $usuario->verificar($login, $clave);
 
-        if (isset($fetch)) {
+        if ($fetch !== null) {
             session_start();
             $_SESSION['idusuario'] = $fetch->idusuario;
             $_SESSION['nombre'] = $fetch->nombre;
@@ -191,23 +191,28 @@ switch ($_GET["op"]) {
 
             $valores = array();
 
-            while ($per = $marcados->fetch_object()) {
-                array_push($valores, $per->idpermiso);
+            if ($marcados !== false) {
+                while ($per = $marcados->fetch_object()) {
+                    array_push($valores, $per->idpermiso);
+                }
             }
-            echo json_encode($valores);
+
+            $_SESSION['escritorio'] = in_array(1, $valores) ? 1 : 0;
+            $_SESSION['almacen'] = in_array(2, $valores) ? 1 : 0;
+            $_SESSION['compras'] = in_array(3, $valores) ? 1 : 0;
+            $_SESSION['ventas'] = in_array(4, $valores) ? 1 : 0;
+            $_SESSION['acceso'] = in_array(5, $valores) ? 1 : 0;
+            $_SESSION['consulasc'] = in_array(6, $valores) ? 1 : 0;
+            $_SESSION['consulasv'] = in_array(7, $valores) ? 1 : 0;
+
+            echo json_encode(array(
+                'ok' => true,
+                'usuario' => $fetch,
+                'permisos' => $valores
+            ));
         } else {
-            echo json_encode(null);
+            echo json_encode(array('ok' => false));
         }
-
-        in_array(1, $valores) ? $_SESSION['escritorio'] = 1 : $_SESSION['escritorio'] = 0;
-        in_array(2, $valores) ? $_SESSION['almacen'] = 1 : $_SESSION['almacen'] = 0;
-        in_array(3, $valores) ? $_SESSION['compras'] = 1 : $_SESSION['compras'] = 0;
-        in_array(4, $valores) ? $_SESSION['ventas'] = 1 : $_SESSION['ventas'] = 0;
-        in_array(5, $valores) ? $_SESSION['acceso'] = 1 : $_SESSION['acceso'] = 0;
-        in_array(6, $valores) ? $_SESSION['consulasc'] = 1 : $_SESSION['consulasc'] = 0;
-        in_array(7, $valores) ? $_SESSION['consulasv'] = 1 : $_SESSION['consulasv'] = 0;
-
-        echo json_encode($fetch);
 
         break;
 }
