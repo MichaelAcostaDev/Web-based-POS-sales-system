@@ -10,6 +10,8 @@ if (!isset($_SESSION['nombre'])) {
     exit;
 }
 
+refreshUserPermissions();
+
 $viewPermissions = [
     'categorias.php' => 'almacen',
     'articulos.php' => 'almacen',
@@ -24,12 +26,12 @@ if (isset($viewPermissions[$currentView])) {
     $permission = $viewPermissions[$currentView];
     if (!userHasPermission($permission)) {
         http_response_code(404);
-        header('Location: 404.php');
+        header('Location: /views/404.php');
         exit;
     }
 } elseif ($currentView !== '404.php' && $currentView !== 'login.php') {
     http_response_code(404);
-    header('Location: 404.php');
+    header('Location: /views/404.php');
     exit;
 }
 

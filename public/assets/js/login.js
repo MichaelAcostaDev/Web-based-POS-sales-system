@@ -15,15 +15,15 @@ $("#formularioLogin").submit(function (e) {
           String(permiso).toLowerCase(),
         );
         if (permisos.includes("almacen")) {
-          window.location.href = "categorias.php";
+          window.location.href = "/views/categorias.php";
         } else if (permisos.includes("compras")) {
-          window.location.href = "proveedores.php";
+          window.location.href = "/views/proveedores.php";
         } else if (permisos.includes("acceso")) {
-          window.location.href = "usuarios.php";
+          window.location.href = "/views/usuarios.php";
         } else if (permisos.includes("ventas")) {
-          window.location.href = "404.php";
+          window.location.href = "/views/404.php";
         } else {
-          window.location.href = "404.php";
+          window.location.href = "/views/404.php";
         }
         return;
       }
