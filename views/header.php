@@ -1,13 +1,18 @@
 <?php
-session_start();
-if (!isset($_SESSION['nombre'])) {
-    header("Location: login.php");
-} else {
-    require "header.php";
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
 }
 
-if ($_SESSION['almacen'] == 1) {
+if (!isset($_SESSION['nombre'])) {
+    header('Location: login.php');
+    exit;
 }
+
+if (!isset($_SESSION['almacen'])) {
+    $_SESSION['almacen'] = 0;
+}
+
+$ruta = "../public/";
 ?>
 
 <head>
