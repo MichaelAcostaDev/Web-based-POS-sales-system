@@ -2,7 +2,7 @@
 <html lang="en">
 
 <?php
-require_once __DIR__ . "/header.php";
+require_once __DIR__ . "/templates/header.php";
 ?>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -14,12 +14,12 @@ require_once __DIR__ . "/header.php";
     </div>
 
     <!-- Navbar -->
-    <?php require_once __DIR__ . '/nav.php';
+    <?php require_once __DIR__ . '/templates/nav.php';
     ?>
     <!-- /.navbar -->
 
     <!-- Main Sidebar Container -->
-    <?php require_once __DIR__ . '/sidebar.php';
+    <?php require_once __DIR__ . '/templates/sidebar.php';
     ?>
 
     <!-- Content Wrapper. Contains page content -->
@@ -100,11 +100,11 @@ require_once __DIR__ . "/header.php";
 
   </div>
 
-  <?php require_once __DIR__ . '/footer.php';
+  <?php require_once __DIR__ . '/templates/footer.php';
   ?>
 
   <!-- DataTables  & Plugins -->
-  <script src="../views/codigosJS/categoria.js"></script>
+  <script src="/public/assets/js/categoria.js"></script>
 
 
 </body>

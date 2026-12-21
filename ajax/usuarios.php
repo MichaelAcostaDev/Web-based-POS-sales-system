@@ -19,6 +19,19 @@ $imagen = isset($_POST["imagen"]) ? limpiarCadena($_POST["imagen"]) : '';
 $permisos = isset($_POST["permiso"]) && is_array($_POST["permiso"]) ? $_POST["permiso"] : [];
 
 switch ($_GET["op"]) {
+    case 'logout':
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        $_SESSION = array();
+        if (ini_get("session.use_cookies")) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
+        }
+        session_destroy();
+        header('Location: /views/login.php');
+        exit;
+
     case 'guardarEditar':
 
         if (!isset($_FILES['imagen']['tmp_name']) || !is_uploaded_file($_FILES['imagen']['tmp_name'])) {
@@ -187,28 +200,23 @@ switch ($_GET["op"]) {
             $_SESSION['imagen'] = $fetch->imagen;
             $_SESSION['login'] = $fetch->login;
 
-            $marcados = $usuario->listarMarcados($fetch->idusuario);
-
+            $marcados = $usuario->listarPermisosConNombre($fetch->idusuario);
             $valores = array();
+            $nombres = array();
 
             if ($marcados !== false) {
                 while ($per = $marcados->fetch_object()) {
-                    array_push($valores, $per->idpermiso);
+                    $valores[] = (int) $per->idpermiso;
+                    $nombres[] = $per->nombre;
                 }
             }
 
-            $_SESSION['escritorio'] = in_array(1, $valores) ? 1 : 0;
-            $_SESSION['almacen'] = in_array(2, $valores) ? 1 : 0;
-            $_SESSION['compras'] = in_array(3, $valores) ? 1 : 0;
-            $_SESSION['ventas'] = in_array(4, $valores) ? 1 : 0;
-            $_SESSION['acceso'] = in_array(5, $valores) ? 1 : 0;
-            $_SESSION['consulasc'] = in_array(6, $valores) ? 1 : 0;
-            $_SESSION['consulasv'] = in_array(7, $valores) ? 1 : 0;
+            $_SESSION['permisos'] = $nombres;
 
             echo json_encode(array(
                 'ok' => true,
                 'usuario' => $fetch,
-                'permisos' => $valores
+                'permisos' => $nombres
             ));
         } else {
             echo json_encode(array('ok' => false));

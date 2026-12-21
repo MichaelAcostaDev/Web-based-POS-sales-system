@@ -130,6 +130,15 @@ class Usuario
         return ejecutarConsulta($sql);
     }
 
+    public function listarPermisosConNombre($idusuario)
+    {
+        $sql = "SELECT p.idpermiso, p.nombre
+                FROM usuario_permiso up
+                INNER JOIN permiso p ON p.idpermiso = up.idpermiso
+                WHERE up.idusuario = '" . (int) $idusuario . "'";
+        return ejecutarConsulta($sql);
+    }
+
     // Verificar si el usuario y la contraseña son correctos
     public function verificar($login, $clave)
     {

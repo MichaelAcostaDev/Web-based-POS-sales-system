@@ -2,7 +2,7 @@
 <html lang="en">
 
 <?php
-require_once __DIR__ . "/header.php";
+require_once __DIR__ . "/templates/header.php";
 ?>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -14,12 +14,12 @@ require_once __DIR__ . "/header.php";
         </div>
 
         <!-- Navbar -->
-        <?php require_once __DIR__ . '/nav.php';
+        <?php require_once __DIR__ . '/templates/nav.php';
         ?>
         <!-- /.navbar -->
 
         <!-- Main Sidebar Container -->
-        <?php require_once __DIR__ . '/sidebar.php';
+        <?php require_once __DIR__ . '/templates/sidebar.php';
         ?>
 
         <!-- Content Wrapper. Contains page content -->
@@ -29,10 +29,10 @@ require_once __DIR__ . "/header.php";
                     <div class="col-md-12">
                         <div class="box">
                             <div class="box-header with-border">
-                                <h1 class="box-title">Permisos
-                                </h1>
-                                <div class="box-tools pull-right">
-                                </div>
+                                <h1 class="box-title">Permisos</h1>
+                                <button type="button" class="btn btn-success float-right" id="btnagregar">
+                                    <i class="fa fa-plus-circle"></i> Agregar
+                                </button>
                             </div>
                             <!-- /.box-header -->
                             <!-- centro -->
@@ -40,6 +40,7 @@ require_once __DIR__ . "/header.php";
                                 <table id="tablalistado"
                                     class="table table-striped table-bordered table-condensed table-hover">
                                     <thead>
+                                        <th>Opciones</th>
                                         <th>Nombre</th>
                                     </thead>
 
@@ -47,9 +48,25 @@ require_once __DIR__ . "/header.php";
                                     </tbody>
 
                                     <tfoot>
+                                        <th>Opciones</th>
                                         <th>Nombre</th>
                                     </tfoot>
                                 </table>
+                            </div>
+                            <div class="card-body" id="formularioregistros">
+                                <form id="formulario" method="POST">
+                                    <input type="hidden" id="idpermiso" name="idpermiso">
+                                    <div class="form-group">
+                                        <label for="nombre">Nombre del permiso</label>
+                                        <input type="text" class="form-control" id="nombre" name="nombre" maxlength="100" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" id="btnGuardar">
+                                        <i class="fa fa-save"></i> Guardar
+                                    </button>
+                                    <button type="button" class="btn btn-danger" id="btnCancelar">
+                                        <i class="fa fa-times"></i> Cancelar
+                                    </button>
+                                </form>
                             </div>
                             <!--Fin centro -->
                         </div><!-- /.box -->
@@ -63,11 +80,11 @@ require_once __DIR__ . "/header.php";
 
     </div>
 
-    <?php require_once __DIR__ . '/footer.php';
+    <?php require_once __DIR__ . '/templates/footer.php';
     ?>
 
     <!-- DataTables  & Plugins -->
-    <script src="../views/codigosJS/permisos.js"></script>
+    <script src="/public/assets/js/permisos.js"></script>
 
 
 </body>
