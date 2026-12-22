@@ -48,7 +48,7 @@ class Ingreso
         return ejecutarConsulta($sql);
     }
 
-    public function eliminar($idusuario)
+    public function eliminar($idusuario) 
     {
         global $conexion;
 
