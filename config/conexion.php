@@ -41,3 +41,11 @@ function limpiarCadena($str)
     $str = mysqli_real_escape_string($conexion, trim($str));
     return htmlspecialchars($str);
 }
+
+function ejecutarConsultaSimpleFila($sql)
+{
+    global $conexion;
+    $query = $conexion->query($sql);
+    $row = $query->fetch_assoc();
+    return $row;
+}
