@@ -109,4 +109,44 @@ switch ($_GET["op"]) {
         echo json_encode($results);
 
         break;
+
+    case 'selectProveedor':
+        require_once "../models/Persona.php";
+        $persona = new Persona();
+
+        $respuesta = $persona->listarP();
+
+        while ($reg = $respuesta->fetch_object()) {
+            echo '<option value=' . $reg->idpersona . '>' . $reg->nombre . '</option>';
+        }
+
+        break;
+
+    case 'listarArticulos':
+        require_once "../models/Articulos.php";
+
+        $articulo = new Articulos();
+
+        $respuesta = $articulo->listar();
+
+        $data = array();
+
+        while ($reg = $respuesta->fetch_object()) {
+            $data[] = array(
+                "0" => $reg->nombre,
+                "1" => $reg->categoria,
+                "2" => $reg->precio_venta,
+                "3" => $reg->stock
+            );
+        }
+
+        $results = array(
+            "sEcho" => 1,
+            "iTotalRecords" => count($data),
+            "iTotalDisplayRecords" => count($data),
+            "aaData" => $data
+        );
+        echo json_encode($results);
+
+        break;
 }
