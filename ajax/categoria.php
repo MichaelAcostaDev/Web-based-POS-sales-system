@@ -4,7 +4,6 @@ require_once "../models/Categoria.php";
 
 $categoria = new Categoria();
 
-
 $idcategoria = isset($_POST["idcategoria"]) ? limpiarCadena($_POST["idcategoria"]) : '';
 
 $nombre = isset($_POST["nombre"]) ? limpiarCadena($_POST["nombre"]) : '';
