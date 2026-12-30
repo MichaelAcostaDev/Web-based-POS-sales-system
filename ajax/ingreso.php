@@ -37,37 +37,6 @@ switch ($_GET["op"]) {
         echo json_encode($respuesta);
         break;
 
-    case 'listar':
-
-        $respuesta = $ingreso->listar();
-        $data = array();
-
-        while ($resp = $respuesta->fetch_object()) {
-            $id = $resp->idingreso;
-            $botonEditar = '<button type="button" class="btn btn-warning btnEditar" data-id="' . $id . '"><i class="fas fa-edit" aria-hidden="true"></i></button>';
-            $botonEstado = ($resp->condicion)
-                ? '<button type="button" class="btn btn-danger btnDesactivar" data-id="' . $id . '"><i class="fas fa-times-circle" aria-hidden="true"></i></button>'
-                : '<button type="button" class="btn btn-success btnActivar" data-id="' . $id . '"><i class="fas fa-check-circle" aria-hidden="true"></i></button>';
-
-            $data[] = array(
-                "0" => $botonEditar . ' ' . $botonEstado,
-                "1" => $resp->nombre,
-                "2" => $resp->descripcion,
-                "3" => ($resp->condicion) ? '<span class="badge bg-success">Activado</span>' : '<span class="badge bg-danger">Desactivado</span>'
-            );
-        }
-
-        $result = array(
-            "echo" => 1,
-            "totalRecords" => count($data),
-            "iTotalDisplayRecords" => count($data),
-            "aaData" => $data,
-        );
-
-        echo json_encode($result);
-
-        break;
-
     case 'listarDetalle':
 
         $id = $_GET['id'];
@@ -106,6 +75,38 @@ switch ($_GET["op"]) {
                 <th></th>
                 <th><h4 id="total">S/. ' . $total . '</h4><input type="hidden" name="total_compra" id="total_compra"></th>
             </tfoot>';
+
+        break;
+
+    case 'listar':
+
+        $respuesta = $ingreso->listar();
+
+        $data = array();
+
+        while ($reg = $respuesta->fetch_object()) {
+            $data[] = array(
+                "0" => ($reg->estado == 'Aceptado') ? '<button class="btn btn-warning" onclick="mostrar(' . $reg->idingreso . ')"><i class="fa fa-eye"></i></button>' .
+                    ' <button class="btn btn-danger" onclick="anular(' . $reg->idingreso . ')"><i class="fa fa-close"></i></button>' :
+                    '<button class="btn btn-warning" onclick="mostrar(' . $reg->idingreso . ')"><i class="fa fa-eye"></i></button>',
+                "1" => $reg->fecha,
+                "2" => $reg->proveedor,
+                "3" => $reg->usuario,
+                "4" => $reg->tipo_comprobante,
+                "5" => $reg->serie_comprobante . '-' . $reg->num_comprobante,
+                "6" => $reg->total_compra,
+                "7" => ($reg->estado == 'Aceptado') ? '<span class="label bg-green">Aceptado</span>' :
+                    '<span class="label bg-red">Anulado</span>'
+            );
+        }
+
+        $results = array(
+            "sEcho" => 1,
+            "iTotalRecords" => count($data),
+            "iTotalDisplayRecords" => count($data),
+            "aaData" => $data
+        );
+        echo json_encode($results);
 
         break;
 }
