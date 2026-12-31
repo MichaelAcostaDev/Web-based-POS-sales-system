@@ -1,6 +1,6 @@
 # POS Sales System
 
-A server-rendered, conventional PHP MVC point-of-sale application with Supabase Auth and PostgreSQL support.
+A server-rendered PHP MVC point-of-sale application.
 
 ## Implemented
 
@@ -16,21 +16,33 @@ A server-rendered, conventional PHP MVC point-of-sale application with Supabase 
 - Health endpoint at `/health`
 - Vercel-compatible PHP front-controller configuration
 
+## Requirements
+
+- PHP 8.1 or newer
+- PHP extensions: `curl`, `mbstring`, `openssl`, `PDO`, `pdo_pgsql`, `pgsql`, `session`
+- Composer 2
+
 ## Local setup
 
 ```powershell
 composer install
 Copy-Item .env.example .env
-php -S 127.0.0.1:8000 public/router.php
+composer run dev
 ```
 
 Open `http://127.0.0.1:8000/demo`.
+The equivalent manual command is:
+
+```powershell
+php -S 127.0.0.1:8000 -t public public/router.php
+```
 
 Configure `.env` using `.env.example`. Required database variables are `SUPABASE_DB_HOST`, `SUPABASE_DB_PORT`, `SUPABASE_DB_DATABASE`, `SUPABASE_DB_USERNAME` and `SUPABASE_DB_PASSWORD`.
 
 ## Supabase
 
 The publishable key is used for browser-safe Supabase Auth communication. The service-role/secret key must never be included in client code or views.
+The Auth settings endpoint was verified successfully. Direct PostgreSQL port 5432 currently returns a connection timeout from this environment, so remote migrations must remain pending until network/database access is confirmed.
 
 Database migration:
 

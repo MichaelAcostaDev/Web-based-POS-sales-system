@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace Models;
 
 use App\Support\Env;
 use RuntimeException;

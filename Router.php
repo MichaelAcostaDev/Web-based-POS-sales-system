@@ -1,7 +1,5 @@
 <?php
 
-namespace App\Core;
-
 final class Router
 {
     private array $routes = [];
@@ -39,19 +37,16 @@ final class Router
             if (!preg_match($pattern, $path, $matches)) {
                 continue;
             }
-
             if ($route['method'] !== $method) {
                 $methodMatched = true;
                 continue;
             }
-
             foreach ($route['middleware'] as $middleware) {
                 $instance = is_string($middleware) ? new $middleware() : $middleware;
                 if (method_exists($instance, 'handle') && $instance->handle() === false) {
                     return;
                 }
             }
-
             if (is_callable($route['action'])) {
                 $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
                 $route['action'](...array_values($params));
@@ -70,9 +65,8 @@ final class Router
             echo '405 Method Not Allowed';
             return;
         }
-
         http_response_code(404);
-        require dirname(__DIR__, 2) . '/resources/views/errors/404.php';
+        require __DIR__ . '/views/errors/404.php';
     }
 
     private function allowedMethods(string $path): string

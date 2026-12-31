@@ -4,7 +4,7 @@ Audit date: 2026-12-31
 
 ## Implemented status
 
-The repository now has a conventional PHP MVC foundation, Composer PSR-4 autoloading, a centralized front controller and explicit routes. Supabase Auth REST integration, tenant-aware repositories, PostgreSQL migrations/RLS, transactional purchase/sale inventory updates and an isolated `/demo` have been implemented.
+The repository now uses a conventional PHP MVC layout with `controllers/`, `models/`, `views/`, `includes/`, `public/`, `Router.php` and explicit route registrations in `public/index.php`. Static assets are served from `public/`. Supabase Auth REST integration and migrations/RLS are implemented.
 
 Remote database connectivity is currently blocked by a PostgreSQL password authentication failure for the configured `postgres` user. No migration or demo seed was applied remotely.
 

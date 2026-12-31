@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Controllers;
+namespace Controllers;
 
-use App\Services\SupabaseAuth;
+use Models\SupabaseAuth;
 use App\Support\Csrf;
 use App\Support\Flash;
 use App\Support\Response;

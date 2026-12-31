@@ -1,5 +1,7 @@
 <?php
 
+namespace Models;
+
 require_once "../config/conexion.php";
 
 class Permiso

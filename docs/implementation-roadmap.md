@@ -2,7 +2,7 @@
 
 ## Actual status
 
-- Foundation: complete
+- Foundation: complete and locally verified
 - Supabase Auth integration: implemented; remote login not marked verified until live credential testing
 - PostgreSQL migration and RLS: implemented; remote migration blocked by password authentication
 - Categories/products: implemented

@@ -6,6 +6,8 @@ use Dotenv\Dotenv;
 
 $root = dirname(__DIR__);
 require $root . '/vendor/autoload.php';
+require_once $root . '/includes/functions.php';
+require_once $root . '/Router.php';
 
 if (is_file($root . '/.env')) {
     Dotenv::createImmutable($root)->safeLoad();
