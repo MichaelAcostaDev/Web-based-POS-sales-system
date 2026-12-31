@@ -1,5 +1,9 @@
-.vscode
+.vscode/
 config/global.php
 .env
 vendor/
 .htaccess
+storage/logs/*.log
+storage/uploads/*
+!storage/logs/.gitkeep
+!storage/uploads/.gitkeep

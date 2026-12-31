@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Services\SupabaseAuth;
+use App\Support\Csrf;
+use App\Support\Flash;
+use App\Support\Response;
+use App\Support\View;
+
+final class AuthController
+{
+    public function showLogin(): void
+    {
+        View::render('auth/login', ['title' => 'Login', 'csrfField' => Csrf::field(), 'messages' => Flash::all()], 'auth');
+    }
+
+    public function showRegister(): void
+    {
+        View::render('auth/register', ['title' => 'Register', 'csrfField' => Csrf::field(), 'messages' => Flash::all()], 'auth');
+    }
+
+    public function register(): void
+    {
+        $name = trim((string) ($_POST['name'] ?? ''));
+        $email = trim((string) ($_POST['email'] ?? ''));
+        $password = (string) ($_POST['password'] ?? '');
+        if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
+            Flash::add('danger', 'Enter a name, valid email and password of at least 8 characters.');
+            Response::redirect('/register');
+        }
+        try {
+            (new SupabaseAuth())->register($email, $password, $name);
+            Flash::add('success', 'Account created. Verify your email before signing in.');
+        } catch (\Throwable $error) {
+            Flash::add('danger', $error->getMessage());
+        }
+        Response::redirect('/login');
+    }
+
+    public function showRecover(): void
+    {
+        View::render('auth/recover', ['title' => 'Password recovery', 'csrfField' => Csrf::field(), 'messages' => Flash::all()], 'auth');
+    }
+
+    public function recover(): void
+    {
+        $email = trim((string) ($_POST['email'] ?? ''));
+        try {
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                throw new \RuntimeException('Enter a valid email.');
+            }
+            (new SupabaseAuth())->recover($email);
+            Flash::add('success', 'If the account exists, a recovery email has been sent.');
+        } catch (\Throwable $error) {
+            Flash::add('danger', $error->getMessage());
+        }
+        Response::redirect('/recover');
+    }
+
+    public function login(): void
+    {
+        $email = trim((string) ($_POST['email'] ?? ''));
+        $password = (string) ($_POST['password'] ?? '');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+            Flash::add('danger', 'Enter a valid email and password.');
+            Response::redirect('/login');
+        }
+
+        try {
+            $result = (new SupabaseAuth())->login($email, $password);
+            session_regenerate_id(true);
+            $_SESSION['auth'] = [
+                'id' => $result['user']['id'] ?? null,
+                'email' => $result['user']['email'] ?? $email,
+                'name' => $result['user']['user_metadata']['name'] ?? $email,
+            ];
+            $_SESSION['supabase_access_token'] = $result['access_token'] ?? null;
+            if (\App\Core\Database::isConfigured()) {
+                try {
+                    $pdo = \App\Core\Database::connection();
+                    $stmt = $pdo->prepare('SELECT company_id FROM memberships WHERE auth_user_id=? ORDER BY created_at LIMIT 1');
+                    $stmt->execute([$_SESSION['auth']['id']]);
+                    if ($membership = $stmt->fetch()) {
+                        $_SESSION['current_company_id'] = $membership['company_id'];
+                    }
+                } catch (\Throwable) {
+                    // Authentication remains available while tenant database configuration is blocked.
+                }
+            }
+            $target = $_SESSION['intended_url'] ?? '/dashboard';
+            unset($_SESSION['intended_url']);
+            Response::redirect($target);
+        } catch (\Throwable $error) {
+            Flash::add('danger', $error->getMessage());
+            Response::redirect('/login');
+        }
+    }
+
+    public function logout(): void
+    {
+        session_regenerate_id(true);
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+        }
+        session_destroy();
+        header('Location: /demo', true, 302);
+        exit;
+    }
+}

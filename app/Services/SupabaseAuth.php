@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Services;
+
+use App\Support\Env;
+use RuntimeException;
+
+final class SupabaseAuth
+{
+    public function login(string $email, string $password): array
+    {
+        return $this->request('POST', '/auth/v1/token?grant_type=password', [
+            'email' => $email,
+            'password' => $password,
+        ]);
+    }
+
+    public function register(string $email, string $password, string $name): array
+    {
+        return $this->request('POST', '/auth/v1/signup', [
+            'email' => $email,
+            'password' => $password,
+            'data' => ['name' => $name],
+        ]);
+    }
+
+    public function recover(string $email): array
+    {
+        $redirect = rtrim((string) Env::get('APP_URL', 'http://localhost:8000'), '/') . '/login';
+        return $this->request('POST', '/auth/v1/recover', [
+            'email' => $email,
+            'redirect_to' => $redirect,
+        ]);
+    }
+
+    private function request(string $method, string $path, array $body): array
+    {
+        $url = rtrim((string) Env::get('SUPABASE_URL'), '/');
+        $key = (string) (Env::get('SUPABASE_PUBLISHABLE_KEY') ?: Env::get('SUPABASE_ANON_KEY'));
+        if ($url === '' || $key === '') {
+            throw new RuntimeException('Missing Supabase Auth configuration');
+        }
+
+        $ch = curl_init($url . $path);
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST => $method,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                'apikey: ' . $key,
+                'Authorization: Bearer ' . $key,
+                'Content-Type: application/json',
+            ],
+            CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_SLASHES),
+            CURLOPT_TIMEOUT => 15,
+        ]);
+        $raw = curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($raw === false) {
+            throw new RuntimeException('Supabase request failed: ' . curl_error($ch));
+        }
+        curl_close($ch);
+
+        $payload = json_decode((string) $raw, true);
+        if (!is_array($payload)) {
+            throw new RuntimeException('Supabase returned an invalid response');
+        }
+        if ($status >= 400) {
+            throw new RuntimeException((string) ($payload['msg'] ?? $payload['error_description'] ?? 'Authentication request failed'));
+        }
+        return $payload;
+    }
+}
