@@ -1,2 +1,5 @@
 .vscode
 config/global.php
+.env
+vendor/
+.htaccess
