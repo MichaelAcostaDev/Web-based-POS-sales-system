@@ -1,5 +1,15 @@
 # Implementation Roadmap
 
+## Actual status
+
+- Foundation: complete
+- Supabase Auth integration: implemented; remote login not marked verified until live credential testing
+- PostgreSQL migration and RLS: implemented; remote migration blocked by password authentication
+- Categories/products: implemented
+- Purchases/sales/inventory: implemented with transactions
+- Public demo: implemented locally
+- Deployment configuration: present; remote deployment not claimed
+
 This roadmap is driven by the repository audit. It is sequential and intentionally avoids destructive database or production operations.
 
 ## Phase 1 — Audit

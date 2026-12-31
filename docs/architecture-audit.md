@@ -1,10 +1,12 @@
 # Architecture Audit
 
-Audit date: 2026-12-30
+Audit date: 2026-12-31
 
-## Scope
+## Implemented status
 
-The repository contains PHP views, AJAX scripts, database-oriented models and static AdminLTE assets. No Composer manifest, MySQL dump, migration directory or automated test suite is present in the inspected workspace.
+The repository now has a conventional PHP MVC foundation, Composer PSR-4 autoloading, a centralized front controller and explicit routes. Supabase Auth REST integration, tenant-aware repositories, PostgreSQL migrations/RLS, transactional purchase/sale inventory updates and an isolated `/demo` have been implemented.
+
+Remote database connectivity is currently blocked by a PostgreSQL password authentication failure for the configured `postgres` user. No migration or demo seed was applied remotely.
 
 The audit is based on the repository snapshot. The implementation must not claim database equivalence until the source MySQL dump is supplied and compared with the actual schema.
 

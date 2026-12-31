@@ -1,69 +1,64 @@
 # POS Sales System
 
-PHP/AdminLTE point-of-sale application currently under incremental modernization.
+A server-rendered, conventional PHP MVC point-of-sale application with Supabase Auth and PostgreSQL support.
 
-## Current status
+## Implemented
 
-The repository is in **architecture audit / migration planning**. It is not yet a multi-tenant application and is not connected to Supabase.
+- Centralized front controller and GET/POST router
+- PSR-4 Composer autoloading
+- Secure session configuration and CSRF protection
+- Supabase Auth login, registration, email verification flow and password recovery
+- Multi-tenant PostgreSQL schema and Row Level Security policies
+- Categories and products
+- Purchases and sales with atomic inventory updates
+- Tenant-scoped business queries
+- Public, read-only `/demo` experience
+- Health endpoint at `/health`
+- Vercel-compatible PHP front-controller configuration
 
-Confirmed current stack:
-
-- PHP procedural entry points with `mysqli`
-- AdminLTE 3
-- jQuery, DataTables and AJAX endpoints
-- Direct SQL in model and helper code
-- Session-based authentication
-- Password hashing with a legacy SHA-256 fallback
-- MySQL database named `dbsistema`
-
-## Repository layout
-
-- `ajax/`: HTTP endpoints that currently implement CRUD and authentication operations
-- `models/`: database-oriented classes for the existing entities
-- `views/`: PHP views and shared layout templates
-- `config/`: database and session authorization helpers
-- `public/`: static assets and third-party libraries
-- `files/`: uploaded product and user images
-- `router.php`: basic static-file front router
-
-## Installation (current implementation)
-
-This is the legacy application setup. A future setup will be documented after the MVC foundation and environment abstraction are implemented.
-
-1. Start PHP and MySQL.
-2. Create a database named `dbsistema`.
-3. Import the existing MySQL dump.
-4. Use the PHP built-in server with `router.php`.
-5. Serve the application from the repository root.
-
-Example:
+## Local setup
 
 ```powershell
-php -S localhost:8000 router.php
+composer install
+Copy-Item .env.example .env
+php -S 127.0.0.1:8000 public/router.php
 ```
 
-Do not use this setup with real credentials or production data.
+Open `http://127.0.0.1:8000/demo`.
 
-## Configuration
+Configure `.env` using `.env.example`. Required database variables are `SUPABASE_DB_HOST`, `SUPABASE_DB_PORT`, `SUPABASE_DB_DATABASE`, `SUPABASE_DB_USERNAME` and `SUPABASE_DB_PASSWORD`.
 
-The legacy database credentials are currently defined in `config/global.php`. Before the foundation phase is complete, copy secrets out of source control and use environment variables.
+## Supabase
 
-See `.env.example` for the variables that will be consumed by the target application.
+The publishable key is used for browser-safe Supabase Auth communication. The service-role/secret key must never be included in client code or views.
 
-## Security notice
+Database migration:
 
-The current application must not be deployed as a public or production POS system until at least:
+```powershell
+php scripts/check-db.php
+php scripts/migrate.php
+```
 
-- SQL is parameterized,
-- CSRF protection is implemented,
-- authentication is moved to server-side MVC routes,
-- tenant isolation is implemented,
-- upload validation is tightened,
-- secure session configuration is enabled,
-- the MySQL dump and migration plan are validated.
+The migration script is intentionally not auto-run. It must only be run after database credentials are verified. Apply `database/seeders/demo.sql` only to a dedicated demo database/project.
 
-## Documentation
+## PostgreSQL tenant security
 
-- [Architecture audit](docs/architecture-audit.md)
-- [Implementation roadmap](docs/implementation-roadmap.md)
+Tenant identity is established with Supabase Auth user IDs and memberships. Repositories require `company_id`; RLS policies restrict authenticated access to companies where the user has a membership. The service-role key must not be used in normal application requests.
+
+## Testing
+
+```powershell
+php vendor/bin/phpunit --configuration phpunit.xml --testdox
+composer validate --no-check-publish
+```
+
+For a full syntax pass:
+
+```powershell
+Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+```
+
+## Deployment
+
+The included `vercel.json` and `api/index.php` route requests through `public/index.php`. Set the `.env` variables as platform environment variables. No real database migration or remote deployment is claimed until credentials and deployment are verified.
 
