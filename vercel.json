@@ -1,3 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.3",
+      "includeFiles": "**/*"
+    }
+  },
+  "routes": [
+    { "src": "/build/(.*)", "dest": "/public/build/$1" },
+    { "src": "/dist/(.*)", "dest": "/public/dist/$1" },
+    { "src": "/plugins/(.*)", "dest": "/public/plugins/$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
 }
