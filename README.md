@@ -1,80 +1,50 @@
-# POS Sales System
+<div align="center">
 
-Traditional server-rendered PHP MVC point-of-sale application for Supabase PostgreSQL and Supabase Auth.
+# Point of Sale
 
-## Architecture
+### A clearer view of your business, from checkout to inventory.
 
-- Front controller and explicit routes: `public/index.php`
-- Router: `Router.php`
-- Controllers: `controllers/`
-- PostgreSQL models: `models/`
-- Server-rendered views: `views/`
-- Shared services and middleware: `includes/`
-- Multi-company schema and RLS: `database/migrations/2026123101_create_pos_schema.sql`
-- Public isolated demo: `/demo`
+Manage products, customers, purchases, sales, and stock from one polished point-of-sale experience.
 
-Legacy procedural AJAX endpoints and MySQL implementations have been removed. All application operations use the MVC router and PDO/Supabase infrastructure.
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Supabase](https://img.shields.io/badge/Supabase-Secure%20by%20design-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![AdminLTE](https://img.shields.io/badge/AdminLTE-3-3C8DBC)](https://adminlte.io/)
 
-## Requirements
+</div>
 
-- PHP 8.1+
-- Composer 2
-- PHP extensions: `curl`, `mbstring`, `openssl`, `pdo_pgsql`, `pgsql`, `session`
-- Node.js 20+ and npm
+---
 
-## Verified local setup
+## Built for everyday operations
 
-```powershell
-composer install
-npm install
-npm run build
-Copy-Item .env.example .env
-composer run dev
-```
+Keep the essential parts of a retail business together in a familiar, responsive interface. Review business activity at a glance, manage a product catalog, record sales and purchases, and keep an eye on inventory.
 
-Open `http://127.0.0.1:8000/demo`.
+## Explore the app
 
-Frontend development with automatic rebuild:
+| **Dashboard** | **Products** | **Sales & purchases** |
+|:---:|:---:|:---:|
+| At-a-glance business activity | Catalog, categories, prices, and stock | Track documents, customers, and suppliers |
 
-```powershell
-npm run dev
-```
+| **Inventory** | **People & users** | **Reports** |
+|:---:|:---:|:---:|
+| Follow stock levels and movements | Keep business contacts and access organized | Search, sort, and export useful summaries |
 
-## Environment
+## Public demo
 
-The local environment file should live at `includes/.env`. `includes/.env.example` is the reproducible template.
+Take a look around with fictional sample data. The demo mirrors the app’s modules and visual style while keeping editing actions disabled. Tables include search, sorting, and options to copy, export to CSV, Excel, or PDF, and print.
 
-Copy `.env.example` to `.env` and configure public/private credentials separately. `.env` is ignored and must never be committed.
+## Security you can trust
 
-- Public/browser key: `SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_ANON_KEY`
-- Auth: `SUPABASE_URL`
-- PostgreSQL: `SUPABASE_DB_*`
-- Optional server-only: `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SECRET_KEY`
-- Optional CA override: `SUPABASE_CA_BUNDLE`
-- Optional Storage bucket: `SUPABASE_STORAGE_BUCKET`
-- `APP_KEY` is reserved for future application signing/encryption; it is not required by the current POS
+Supabase provides the app’s user authentication, protected data, and image storage. Business data is separated by company, and the public demo never displays real customer or business records.
 
-The service-role/secret key must remain outside browser code, logs, views and Git. The application currently uses the publishable key plus the authenticated user's access token for Auth and Storage.
+## A familiar interface
 
-Remote database migrations are intentionally not executed automatically. Apply `database/migrations/2026123101_create_pos_schema.sql` through the Supabase SQL editor or an authorized migration process after reviewing the tenant and RLS policies.
+Built around AdminLTE 3, the interface keeps common POS workflows easy to recognize and works across desktop and mobile screens.
 
-## Supabase security
+---
 
-Supabase Auth access tokens are verified through the Auth `/auth/v1/user` endpoint before creating a PHP session. Tenant operations require `current_company_id` derived from the membership table. Controllers and models do not trust a company ID from the browser. RLS policies protect PostgreSQL access for authenticated Supabase users.
+<div align="center">
 
-The demo uses fixed fictional data and never accesses real company records.
+Created by **Michael Acosta** · [GitHub](https://github.com/MichaelAcostaDev) · [LinkedIn](https://www.linkedin.com/in/michael-acosta-dev/)
 
-## Supabase Storage
-Product uploads are implemented in `Models\SupabaseStorage` and the product controller. The server validates JPEG, PNG and WebP, 5 MB maximum, and stores tenant-scoped object paths in `products.image_path`. A real bucket and Storage policies must exist in Supabase before uploads can succeed. The legacy `files/` directory has no code references and is not used by NPM/Gulp or Storage.
-
-## AdminLTE
-
-AdminLTE 3 and Font Awesome assets are managed through npm/Gulp and served from `public/dist` and `public/plugins`.
-
-## Credits
-
-Developed by Michael Acosta.
-
-- GitHub: https://github.com/MichaelAcostaDev
-- LinkedIn: https://www.linkedin.com/in/michael-acosta-dev/
+</div>
 
