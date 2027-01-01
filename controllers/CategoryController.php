@@ -6,6 +6,7 @@ use App\Core\Database;
 use App\Support\Flash;
 use App\Support\Response;
 use App\Support\View;
+use Models\Categoria;
 
 final class CategoryController
 {
@@ -14,12 +15,9 @@ final class CategoryController
         $categories = [];
         if (Database::isConfigured()) {
             try {
-                $pdo = Database::connection();
                 $companyId = $_SESSION['current_company_id'] ?? null;
                 if ($companyId) {
-                    $stmt = $pdo->prepare('SELECT id, name, description, active FROM categories WHERE company_id = ? ORDER BY name');
-                    $stmt->execute([$companyId]);
-                    $categories = $stmt->fetchAll();
+                    $categories = (new Categoria())->list($companyId);
                 }
             } catch (\Throwable) {}
         }
@@ -35,13 +33,11 @@ final class CategoryController
             Response::redirect('/categories');
         }
         try {
-            $pdo = Database::connection();
             $companyId = $_SESSION['current_company_id'] ?? null;
             if (!$companyId) {
                 throw new \RuntimeException('No active company');
             }
-            $stmt = $pdo->prepare('INSERT INTO categories(company_id,name,description) VALUES(?,?,?)');
-            $stmt->execute([$companyId, $name, $description]);
+            (new Categoria())->create($companyId, $name, $description);
             Flash::add('success', 'Category created.');
         } catch (\Throwable $error) {
             Flash::add('danger', $error->getMessage());
@@ -52,10 +48,11 @@ final class CategoryController
     public function delete(string $id): void
     {
         try {
-            $pdo = Database::connection();
             $companyId = $_SESSION['current_company_id'] ?? null;
-            $stmt = $pdo->prepare('DELETE FROM categories WHERE id = ? AND company_id = ?');
-            $stmt->execute([$id, $companyId]);
+            if (!$companyId) {
+                throw new \RuntimeException('No active company');
+            }
+            (new Categoria())->delete($companyId, $id);
             Flash::add('success', 'Category deleted.');
         } catch (\Throwable $error) {
             Flash::add('danger', $error->getMessage());

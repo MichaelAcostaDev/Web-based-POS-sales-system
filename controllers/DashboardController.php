@@ -15,9 +15,16 @@ final class DashboardController
                 $pdo = Database::connection();
                 $companyId = $_SESSION['current_company_id'] ?? null;
                 if ($companyId) {
-                    $metrics['sales'] = (float) $pdo->query("SELECT COALESCE(SUM(total),0) FROM sales WHERE company_id = " . $pdo->quote((string) $companyId))->fetchColumn();
-                    $metrics['purchases'] = (float) $pdo->query("SELECT COALESCE(SUM(total),0) FROM purchases WHERE company_id = " . $pdo->quote((string) $companyId))->fetchColumn();
-                    $metrics['stock'] = (float) $pdo->query("SELECT COALESCE(SUM(stock),0) FROM products WHERE company_id = " . $pdo->quote((string) $companyId))->fetchColumn();
+                    $queries = [
+                        'sales' => 'SELECT COALESCE(SUM(total),0) FROM sales WHERE company_id=?',
+                        'purchases' => 'SELECT COALESCE(SUM(total),0) FROM purchases WHERE company_id=?',
+                        'stock' => 'SELECT COALESCE(SUM(stock),0) FROM products WHERE company_id=?',
+                    ];
+                    foreach ($queries as $metric => $sql) {
+                        $stmt = $pdo->prepare($sql);
+                        $stmt->execute([$companyId]);
+                        $metrics[$metric] = (float) $stmt->fetchColumn();
+                    }
                 }
             } catch (\Throwable) {
                 // The dashboard remains readable while database configuration is blocked.

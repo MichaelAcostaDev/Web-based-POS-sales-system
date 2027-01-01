@@ -6,6 +6,7 @@ use App\Core\Database;
 use App\Support\Flash;
 use App\Support\Response;
 use App\Support\View;
+use Models\Producto;
 
 final class ProductController
 {
@@ -18,12 +19,9 @@ final class ProductController
                 $pdo = Database::connection();
                 $companyId = $_SESSION['current_company_id'] ?? null;
                 if ($companyId) {
-                    $stmt = $pdo->prepare('SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.company_id=? ORDER BY p.name');
-                    $stmt->execute([$companyId]);
-                    $products = $stmt->fetchAll();
-                    $stmt = $pdo->prepare('SELECT id,name FROM categories WHERE company_id=? AND active=true ORDER BY name');
-                    $stmt->execute([$companyId]);
-                    $categories = $stmt->fetchAll();
+                    $model = new Producto();
+                    $products = $model->list($companyId);
+                    $categories = $model->options($companyId);
                 }
             } catch (\Throwable) {}
         }
@@ -44,13 +42,18 @@ final class ProductController
             Response::redirect('/products');
         }
         try {
-            $pdo = Database::connection();
             $companyId = $_SESSION['current_company_id'] ?? null;
             if (!$companyId) {
                 throw new \RuntimeException('No active company');
             }
-            $stmt = $pdo->prepare('INSERT INTO products(company_id,category_id,name,sku,purchase_price,sale_price,stock) VALUES(?,?,?,?,?,?,?)');
-            $stmt->execute([$companyId, $categoryId ?: null, $name, $sku ?: null, $purchasePrice, $salePrice, $stock]);
+            (new Producto())->create($companyId, [
+                'category_id' => $categoryId,
+                'name' => $name,
+                'sku' => $sku,
+                'purchase_price' => $purchasePrice,
+                'sale_price' => $salePrice,
+                'stock' => $stock,
+            ]);
             Flash::add('success', 'Product created.');
         } catch (\Throwable $error) {
             Flash::add('danger', $error->getMessage());

@@ -1,76 +1,74 @@
 # POS Sales System
 
-A server-rendered PHP MVC point-of-sale application.
+Traditional server-rendered PHP MVC point-of-sale application for Supabase PostgreSQL and Supabase Auth.
 
-## Implemented
+## Architecture
 
-- Centralized front controller and GET/POST router
-- PSR-4 Composer autoloading
-- Secure session configuration and CSRF protection
-- Supabase Auth login, registration, email verification flow and password recovery
-- Multi-tenant PostgreSQL schema and Row Level Security policies
-- Categories and products
-- Purchases and sales with atomic inventory updates
-- Tenant-scoped business queries
-- Public, read-only `/demo` experience
-- Health endpoint at `/health`
-- Vercel-compatible PHP front-controller configuration
+- Front controller and explicit routes: `public/index.php`
+- Router: `Router.php`
+- Controllers: `controllers/`
+- PostgreSQL models: `models/`
+- Server-rendered views: `views/`
+- Shared services and middleware: `includes/`
+- Multi-company schema and RLS: `database/migrations/2026123101_create_pos_schema.sql`
+- Public isolated demo: `/demo`
+
+Legacy procedural AJAX endpoints and MySQL implementations have been removed. All application operations use the MVC router and PDO/Supabase infrastructure.
 
 ## Requirements
 
-- PHP 8.1 or newer
-- PHP extensions: `curl`, `mbstring`, `openssl`, `PDO`, `pdo_pgsql`, `pgsql`, `session`
+- PHP 8.1+
 - Composer 2
+- PHP extensions: `curl`, `mbstring`, `openssl`, `pdo_pgsql`, `pgsql`, `session`
+- Node.js 20+ and npm
 
-## Local setup
+## Verified local setup
 
 ```powershell
 composer install
+npm install
+npm run build
 Copy-Item .env.example .env
 composer run dev
 ```
 
 Open `http://127.0.0.1:8000/demo`.
-The equivalent manual command is:
+
+Frontend development with automatic rebuild:
 
 ```powershell
-php -S 127.0.0.1:8000 -t public public/router.php
+npm run dev
 ```
 
-Configure `.env` using `.env.example`. Required database variables are `SUPABASE_DB_HOST`, `SUPABASE_DB_PORT`, `SUPABASE_DB_DATABASE`, `SUPABASE_DB_USERNAME` and `SUPABASE_DB_PASSWORD`.
+## Environment
 
-## Supabase
+Copy `.env.example` to `.env` and configure public/private credentials separately. `.env` is ignored and must never be committed.
 
-The publishable key is used for browser-safe Supabase Auth communication. The service-role/secret key must never be included in client code or views.
-The Auth settings endpoint was verified successfully. Direct PostgreSQL port 5432 currently returns a connection timeout from this environment, so remote migrations must remain pending until network/database access is confirmed.
+- Public/browser key: `SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_ANON_KEY`
+- Auth: `SUPABASE_URL`
+- PostgreSQL: `SUPABASE_DB_*`
+- Secret/service key: `SUPABASE_SERVICE_ROLE_KEY` (server-only; never expose it to views or JavaScript)
 
-Database migration:
+Remote database migrations are intentionally not executed automatically. Apply `database/migrations/2026123101_create_pos_schema.sql` through the Supabase SQL editor or an authorized migration process after reviewing the tenant and RLS policies.
 
-```powershell
-php scripts/check-db.php
-php scripts/migrate.php
-```
+## Supabase security
 
-The migration script is intentionally not auto-run. It must only be run after database credentials are verified. Apply `database/seeders/demo.sql` only to a dedicated demo database/project.
+Supabase Auth access tokens are verified through the Auth `/auth/v1/user` endpoint before creating a PHP session. Tenant operations require `current_company_id` derived from the membership table. Controllers and models do not trust a company ID from the browser. RLS policies protect PostgreSQL access for authenticated Supabase users.
 
-## PostgreSQL tenant security
+The demo uses fixed fictional data and never accesses real company records.
 
-Tenant identity is established with Supabase Auth user IDs and memberships. Repositories require `company_id`; RLS policies restrict authenticated access to companies where the user has a membership. The service-role key must not be used in normal application requests.
+## Supabase Storage
 
-## Testing
+Storage endpoints are not enabled by a model until upload configuration and server-side validation are implemented. Do not place the service-role key in browser-accessible code.
 
-```powershell
-php vendor/bin/phpunit --configuration phpunit.xml --testdox
-composer validate --no-check-publish
-```
+## AdminLTE
 
-For a full syntax pass:
+AdminLTE 3 and Font Awesome assets are managed through npm/Gulp and served from `public/dist` and `public/plugins`.
 
-```powershell
-Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
-```
+## Credits
 
-## Deployment
+Developed by Michael Acosta.
 
-The included `vercel.json` and `api/index.php` route requests through `public/index.php`. Set the `.env` variables as platform environment variables. No real database migration or remote deployment is claimed until credentials and deployment are verified.
+- GitHub: https://github.com/MichaelAcostaDev
+- LinkedIn: https://www.linkedin.com/in/michael-acosta-dev/
 

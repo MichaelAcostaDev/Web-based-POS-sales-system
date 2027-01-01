@@ -69,13 +69,15 @@ final class AuthController
 
         try {
             $result = (new SupabaseAuth())->login($email, $password);
+            $accessToken = $result['access_token'] ?? '';
+            $verifiedUser = (new SupabaseAuth())->verifyAccessToken($accessToken);
             session_regenerate_id(true);
             $_SESSION['auth'] = [
-                'id' => $result['user']['id'] ?? null,
-                'email' => $result['user']['email'] ?? $email,
-                'name' => $result['user']['user_metadata']['name'] ?? $email,
+                'id' => $verifiedUser['id'] ?? null,
+                'email' => $verifiedUser['email'] ?? $email,
+                'name' => $verifiedUser['user_metadata']['name'] ?? $email,
             ];
-            $_SESSION['supabase_access_token'] = $result['access_token'] ?? null;
+            $_SESSION['supabase_access_token'] = $accessToken;
             if (\App\Core\Database::isConfigured()) {
                 try {
                     $pdo = \App\Core\Database::connection();

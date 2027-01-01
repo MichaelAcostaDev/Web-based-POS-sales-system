@@ -2,68 +2,32 @@
 
 namespace Models;
 
-require_once "../config/conexion.php";
+use App\Core\Database;
 
-class Categoria
+final class Categoria
 {
-
-    public function __construct() {}
-
-
-    public function insertar($nombre, $descripcion)
+    public function list(string $companyId): array
     {
-        $sql = "INSERT INTO categoria (nombre, descripcion, condicion) VALUES ('$nombre', '$descripcion', '1')";
-        return ejecutarConsulta($sql);
+        $stmt = Database::connection()->prepare(
+            'SELECT id, name, description, active FROM categories WHERE company_id=? ORDER BY name'
+        );
+        $stmt->execute([$companyId]);
+        return $stmt->fetchAll();
     }
 
-    public function nombreExiste($nombre, $idcategoria = null)
+    public function create(string $companyId, string $name, string $description = ''): void
     {
-        $sql = "SELECT idcategoria FROM categoria WHERE nombre = '$nombre'";
-
-        if ($idcategoria !== null) {
-            $sql .= " AND idcategoria <> '$idcategoria'";
-        }
-
-        return ejecutarConsultaUnica($sql) !== null;
+        $stmt = Database::connection()->prepare(
+            'INSERT INTO categories(company_id,name,description) VALUES(?,?,?)'
+        );
+        $stmt->execute([$companyId, $name, $description]);
     }
 
-    public function editar($idcategoria, $nombre, $descripcion)
+    public function delete(string $companyId, string $id): void
     {
-
-        $sql = "UPDATE categoria SET nombre = '$nombre', descripcion = '$descripcion' WHERE idcategoria = '$idcategoria'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function activar($idcategoria)
-    {
-
-        $sql = "UPDATE categoria SET condicion = '1' WHERE idcategoria = '$idcategoria'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function desactivar($idcategoria)
-    {
-
-        $sql = "UPDATE categoria SET condicion = '0' WHERE idcategoria = '$idcategoria'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function mostrar($idcategoria)
-    {
-
-        $sql = "SELECT * FROM categoria WHERE idcategoria = '$idcategoria'";
-        return ejecutarConsultaUnica($sql);
-    }
-
-    public function listar()
-    {
-        $sql = "SELECT * FROM categoria";
-        return ejecutarConsulta($sql);
-    }
-
-    public function select()
-    {
-        $sql = "SELECT idcategoria, nombre FROM categoria WHERE condicion = '1' ORDER BY nombre";
-        return ejecutarConsulta($sql);
+        $stmt = Database::connection()->prepare(
+            'DELETE FROM categories WHERE id=? AND company_id=?'
+        );
+        $stmt->execute([$id, $companyId]);
     }
 }

@@ -10,6 +10,10 @@ use Controllers\DemoController;
 use Controllers\ProductController;
 use Controllers\PurchaseController;
 use Controllers\SaleController;
+use Controllers\PeopleController;
+use Controllers\UserController;
+use Controllers\InventoryController;
+use Controllers\ReportController;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\CsrfMiddleware;
 use App\Middleware\DemoMiddleware;
@@ -34,6 +38,11 @@ $router->get('/purchases', [PurchaseController::class, 'index'], [AuthMiddleware
 $router->post('/purchases', [PurchaseController::class, 'store'], [AuthMiddleware::class, CsrfMiddleware::class]);
 $router->get('/sales', [SaleController::class, 'index'], [AuthMiddleware::class]);
 $router->post('/sales', [SaleController::class, 'store'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->get('/people', [PeopleController::class, 'index'], [AuthMiddleware::class]);
+$router->post('/people', [PeopleController::class, 'store'], [AuthMiddleware::class, CsrfMiddleware::class]);
+$router->get('/users', [UserController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/inventory', [InventoryController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/reports', [ReportController::class, 'index'], [AuthMiddleware::class]);
 
 $router->get('/demo', [DemoController::class, 'index'], [DemoMiddleware::class]);
 $router->get('/demo/dashboard', [DemoController::class, 'dashboard'], [DemoMiddleware::class]);

@@ -33,6 +33,36 @@ final class SupabaseAuth
         ]);
     }
 
+    public function verifyAccessToken(string $accessToken): array
+    {
+        $url = rtrim((string) Env::get('SUPABASE_URL'), '/');
+        $key = (string) (Env::get('SUPABASE_PUBLISHABLE_KEY') ?: Env::get('SUPABASE_ANON_KEY'));
+        if ($url === '' || $key === '' || $accessToken === '') {
+            throw new RuntimeException('Missing Supabase Auth configuration');
+        }
+
+        $ch = curl_init($url . '/auth/v1/user');
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                'apikey: ' . $key,
+                'Authorization: Bearer ' . $accessToken,
+            ],
+            CURLOPT_TIMEOUT => 15,
+        ]);
+        $raw = curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($raw === false) {
+            throw new RuntimeException('Supabase token verification failed: ' . curl_error($ch));
+        }
+        curl_close($ch);
+        $payload = json_decode((string) $raw, true);
+        if ($status >= 400 || !is_array($payload) || empty($payload['id'])) {
+            throw new RuntimeException('The Supabase access token is invalid or expired.');
+        }
+        return $payload;
+    }
+
     private function request(string $method, string $path, array $body): array
     {
         $url = rtrim((string) Env::get('SUPABASE_URL'), '/');

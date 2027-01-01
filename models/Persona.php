@@ -2,60 +2,33 @@
 
 namespace Models;
 
-require_once "../config/conexion.php";
+use App\Core\Database;
 
-class Persona
+final class Persona
 {
-
-    public function __construct() {}
-
-
-    public function insertar($tipo_persona, $nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email)
+    public function list(string $companyId, string $kind): array
     {
-        $sql = "INSERT INTO persona (tipo_persona, nombre, tipo_documento, num_documento, direccion, telefono, email) VALUES ('$tipo_persona', '$nombre', '$tipo_documento', '$num_documento', '$direccion', '$telefono', '$email')";
-        return ejecutarConsulta($sql);
+        $stmt = Database::connection()->prepare(
+            'SELECT id,name,document_type,document_number,address,phone,email,active FROM people WHERE company_id=? AND kind=? ORDER BY name'
+        );
+        $stmt->execute([$companyId, $kind]);
+        return $stmt->fetchAll();
     }
 
-    public function nombreExiste($nombre, $idpersona = null)
+    public function create(string $companyId, string $kind, array $data): void
     {
-        $sql = "SELECT idpersona FROM persona WHERE nombre = '$nombre'";
-
-        if ($idpersona !== null) {
-            $sql .= " AND idpersona <> '$idpersona'";
-        }
-
-        return ejecutarConsultaUnica($sql) !== null;
-    }
-
-    public function editar($idpersona, $tipo_persona, $nombre, $tipo_documento, $num_documento, $direccion, $telefono, $email)
-    {
-
-        $sql = "UPDATE persona SET tipo_persona = '$tipo_persona', nombre = '$nombre', tipo_documento = '$tipo_documento', num_documento = '$num_documento', direccion = '$direccion', telefono = '$telefono', email = '$email' WHERE idpersona = '$idpersona'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function eliminar($idpersona)
-    {
-        $sql = "DELETE FROM persona WHERE idpersona = '$idpersona'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function mostrar($idpersona)
-    {
-
-        $sql = "SELECT * FROM persona WHERE idpersona = '$idpersona'";
-        return ejecutarConsultaUnica($sql);
-    }
-
-    public function listarp()
-    {
-        $sql = "SELECT * FROM persona WHERE tipo_persona = 'Proveedor'";
-        return ejecutarConsulta($sql);
-    }
-
-    public function listarc()
-    {
-        $sql = "SELECT * FROM persona WHERE tipo_persona = 'Cliente'";
-        return ejecutarConsulta($sql);
+        $stmt = Database::connection()->prepare(
+            'INSERT INTO people(company_id,kind,name,document_type,document_number,address,phone,email) VALUES(?,?,?,?,?,?,?,?)'
+        );
+        $stmt->execute([
+            $companyId,
+            $kind,
+            $data['name'],
+            $data['document_type'] ?: null,
+            $data['document_number'] ?: null,
+            $data['address'] ?: null,
+            $data['phone'] ?: null,
+            $data['email'] ?: null,
+        ]);
     }
 }
