@@ -22,4 +22,5 @@ ENV APP_ENV=production \
     APP_DEBUG=false \
     PORT=80 \
     SESSION_COOKIE_SECURE=true
+EXPOSE 80
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
