@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= asset('plugins/fontawesome-free/css/all.min.css') ?>">
-    <link rel="stylesheet" href="<?= asset('plugins/bootstrap/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('dist/css/adminlte.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('build/css/app.css') ?>">
 </head>

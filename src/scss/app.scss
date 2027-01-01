@@ -65,3 +65,16 @@
 .register-box .card {
   width: 100%;
 }
+
+.dt-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: .5rem;
+}
+
+.dataTables_filter label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}

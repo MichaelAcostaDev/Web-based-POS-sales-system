@@ -1,3 +1,4 @@
+<?php $isDemo = $demoLayout ?? false; ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,19 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= asset('plugins/fontawesome-free/css/all.min.css') ?>">
-    <link rel="stylesheet" href="<?= asset('plugins/bootstrap/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('dist/css/adminlte.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('build/css/app.css') ?>">
+    <?php if ($isDemo): ?>
+    <link rel="stylesheet" href="<?= asset('plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') ?>">
+    <link rel="stylesheet" href="<?= asset('plugins/datatables-buttons/css/buttons.bootstrap4.min.css') ?>">
+    <link rel="stylesheet" href="<?= asset('plugins/datatables-responsive/css/responsive.bootstrap4.min.css') ?>">
+    <?php endif; ?>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <ul class="navbar-nav">
         <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a></li>
-        <li class="nav-item d-none d-sm-inline-block"><span class="nav-link"><?= $demoLayout ? 'Public Demo' : 'POS System' ?></span></li>
+        <li class="nav-item d-none d-sm-inline-block"><span class="nav-link"><?= $isDemo ? 'Public Demo' : 'POS System' ?></span></li>
     </ul>
     <ul class="navbar-nav ml-auto">
-        <?php if (!($demoLayout ?? false)): ?>
+        <?php if (!$isDemo): ?>
         <li class="nav-item">
             <form method="post" action="/logout" class="d-inline">
                 <?= \App\Support\Csrf::field() ?>
@@ -30,12 +35,11 @@
     </ul>
 </nav>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="<?= $demoLayout ? '/demo' : '/dashboard' ?>" class="brand-link text-center"><span class="brand-text font-weight-light"><b>POS</b> Sales</span></a>
+    <a href="<?= $isDemo ? '/demo' : '/dashboard' ?>" class="brand-link text-center"><span class="brand-text font-weight-light"><b>POS</b> Sales</span></a>
     <div class="sidebar">
         <nav class="mt-2"><ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-            <?php $prefix = $demoLayout ? '/demo' : ''; ?>
-            <li class="nav-item"><a href="<?= $demoLayout ? '/demo/dashboard' : '/dashboard' ?>" class="nav-link"><i class="nav-icon fas fa-tachometer-alt"></i><p>Dashboard</p></a></li>
-            <?php if (!$demoLayout): ?>
+            <li class="nav-item"><a href="<?= $isDemo ? '/demo/dashboard' : '/dashboard' ?>" class="nav-link"><i class="nav-icon fas fa-tachometer-alt"></i><p>Dashboard</p></a></li>
+            <?php if (!$isDemo): ?>
             <li class="nav-item"><a href="/categories" class="nav-link"><i class="nav-icon fas fa-tags"></i><p>Categories</p></a></li>
             <li class="nav-item"><a href="/products" class="nav-link"><i class="nav-icon fas fa-box"></i><p>Products</p></a></li>
             <li class="nav-item"><a href="/people" class="nav-link"><i class="nav-icon fas fa-users"></i><p>People</p></a></li>
@@ -58,7 +62,7 @@
     </div>
 </aside>
 <div class="content-wrapper">
-<div class="content-header"><div class="container-fluid"><div class="row mb-2"><div class="col-sm-6"><h1 class="m-0"><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></h1></div><div class="col-sm-6"><ol class="breadcrumb float-sm-right"><li class="breadcrumb-item"><a href="<?= $demoLayout ? '/demo' : '/dashboard' ?>">Home</a></li><li class="breadcrumb-item active"><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></li></ol></div></div></div></div>
+<div class="content-header"><div class="container-fluid"><div class="row mb-2"><div class="col-sm-6"><h1 class="m-0"><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></h1></div><div class="col-sm-6"><ol class="breadcrumb float-sm-right"><li class="breadcrumb-item"><a href="<?= $isDemo ? '/demo' : '/dashboard' ?>">Home</a></li><li class="breadcrumb-item active"><?= htmlspecialchars($title ?? 'POS', ENT_QUOTES, 'UTF-8') ?></li></ol></div></div></div></div>
 <section class="content"><div class="container-fluid">
     <?php foreach (\App\Support\Flash::all() as $message): ?>
         <div class="alert alert-<?= htmlspecialchars($message['type'], ENT_QUOTES, 'UTF-8') ?>">
@@ -72,6 +76,20 @@
 </div>
 <script src="<?= asset('plugins/jquery/jquery.min.js') ?>"></script>
 <script src="<?= asset('plugins/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+<?php if ($isDemo): ?>
+<script src="<?= asset('plugins/datatables/jquery.dataTables.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-responsive/js/dataTables.responsive.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-responsive/js/responsive.bootstrap4.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-buttons/js/dataTables.buttons.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-buttons/js/buttons.bootstrap4.min.js') ?>"></script>
+<script src="<?= asset('plugins/jszip/jszip.min.js') ?>"></script>
+<script src="<?= asset('plugins/pdfmake/pdfmake.min.js') ?>"></script>
+<script src="<?= asset('plugins/pdfmake/vfs_fonts.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-buttons/js/buttons.html5.min.js') ?>"></script>
+<script src="<?= asset('plugins/datatables-buttons/js/buttons.print.min.js') ?>"></script>
+<?php endif; ?>
 <script src="<?= asset('dist/js/adminlte.min.js') ?>"></script>
+<script src="<?= asset('build/js/app.js') ?>"></script>
 </body>
 </html>

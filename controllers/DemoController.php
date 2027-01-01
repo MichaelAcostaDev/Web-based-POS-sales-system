@@ -8,7 +8,7 @@ final class DemoController
 {
     public function index(): void
     {
-        ResponseDemo::render('demo/index', 'Demo');
+        $this->dashboard();
     }
 
     public function dashboard(): void
