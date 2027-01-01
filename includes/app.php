@@ -9,9 +9,8 @@ require $root . '/vendor/autoload.php';
 require_once $root . '/includes/functions.php';
 require_once $root . '/Router.php';
 
-if (is_file($root . '/.env')) {
-    Dotenv::createImmutable($root)->safeLoad();
-}
+Dotenv::createImmutable($root)->safeLoad();
+Dotenv::createImmutable($root . '/includes')->safeLoad();
 
 $secure = filter_var($_ENV['SESSION_COOKIE_SECURE'] ?? getenv('SESSION_COOKIE_SECURE') ?: false, FILTER_VALIDATE_BOOL);
 session_set_cookie_params([

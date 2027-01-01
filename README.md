@@ -42,6 +42,8 @@ npm run dev
 
 ## Environment
 
+The local environment file should live at `includes/.env`. `includes/.env.example` is the reproducible template.
+
 Copy `.env.example` to `.env` and configure public/private credentials separately. `.env` is ignored and must never be committed.
 
 - Public/browser key: `SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_ANON_KEY`

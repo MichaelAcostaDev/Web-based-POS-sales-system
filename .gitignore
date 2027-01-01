@@ -4,6 +4,8 @@ config/global.php
 vendor
 node_modules/
 public/build/
+includes/.env
+includes/.env
 .htaccess
 storage/logs/*.log
 storage/uploads/*

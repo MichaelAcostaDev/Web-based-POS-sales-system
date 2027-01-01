@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="<?= asset('plugins/fontawesome-free/css/all.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('plugins/bootstrap/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('dist/css/adminlte.min.css') ?>">
+    <link rel="stylesheet" href="<?= asset('build/css/app.css') ?>">
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
@@ -46,6 +47,12 @@
             <?php else: ?>
             <li class="nav-item"><a href="/demo/products" class="nav-link"><i class="nav-icon fas fa-box"></i><p>Products</p></a></li>
             <li class="nav-item"><a href="/demo/categories" class="nav-link"><i class="nav-icon fas fa-tags"></i><p>Categories</p></a></li>
+            <li class="nav-item"><a href="/demo/people" class="nav-link"><i class="nav-icon fas fa-users"></i><p>People</p></a></li>
+            <li class="nav-item"><a href="/demo/purchases" class="nav-link"><i class="nav-icon fas fa-cart-plus"></i><p>Purchases</p></a></li>
+            <li class="nav-item"><a href="/demo/sales" class="nav-link"><i class="nav-icon fas fa-cash-register"></i><p>Sales</p></a></li>
+            <li class="nav-item"><a href="/demo/inventory" class="nav-link"><i class="nav-icon fas fa-warehouse"></i><p>Inventory</p></a></li>
+            <li class="nav-item"><a href="/demo/users" class="nav-link"><i class="nav-icon fas fa-user-shield"></i><p>Users</p></a></li>
+            <li class="nav-item"><a href="/demo/reports" class="nav-link"><i class="nav-icon fas fa-chart-bar"></i><p>Reports</p></a></li>
             <?php endif; ?>
         </ul></nav>
     </div>

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="<?= asset('plugins/fontawesome-free/css/all.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('plugins/bootstrap/css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('dist/css/adminlte.min.css') ?>">
+    <link rel="stylesheet" href="<?= asset('build/css/app.css') ?>">
 </head>
 <body class="hold-transition login-page">
 <div class="login-box">

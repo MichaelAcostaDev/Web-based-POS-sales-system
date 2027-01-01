@@ -25,6 +25,36 @@ final class DemoController
     {
         ResponseDemo::render('demo/categories', 'Demo Categories');
     }
+
+    public function people(): void
+    {
+        ResponseDemo::render('demo/people', 'Demo Customers and Suppliers');
+    }
+
+    public function purchases(): void
+    {
+        ResponseDemo::render('demo/purchases', 'Demo Purchases');
+    }
+
+    public function sales(): void
+    {
+        ResponseDemo::render('demo/sales', 'Demo Sales');
+    }
+
+    public function inventory(): void
+    {
+        ResponseDemo::render('demo/inventory', 'Demo Inventory');
+    }
+
+    public function users(): void
+    {
+        ResponseDemo::render('demo/users', 'Demo Users and Roles');
+    }
+
+    public function reports(): void
+    {
+        ResponseDemo::render('demo/reports', 'Demo Reports');
+    }
 }
 
 final class ResponseDemo
@@ -52,11 +82,35 @@ final class ResponseDemo
             ['name' => 'Alimentos', 'description' => 'Productos básicos'],
             ['name' => 'Snacks', 'description' => 'Bocadillos y dulces'],
         ];
+        $people = [
+            ['name' => 'Ana Torres', 'kind' => 'customer', 'phone' => '555-0101', 'email' => 'ana@example.invalid'],
+            ['name' => 'Distribuidora Central', 'kind' => 'supplier', 'phone' => '555-0188', 'email' => 'compras@example.invalid'],
+        ];
+        $purchases = [
+            ['number' => 'C-2048', 'supplier' => 'Distribuidora Central', 'total' => 420.00, 'status' => 'accepted'],
+        ];
+        $sales = [
+            ['number' => 'V-1048', 'customer' => 'Ana Torres', 'total' => 85.40, 'status' => 'completed'],
+        ];
+        $movements = [
+            ['product_name' => 'Café Premium 500g', 'movement_type' => 'purchase', 'quantity_delta' => 20],
+            ['product_name' => 'Café Premium 500g', 'movement_type' => 'sale', 'quantity_delta' => -3],
+        ];
+        $users = [
+            ['auth_user_id' => 'demo-admin', 'role' => 'admin'],
+        ];
+        $reports = ['sales' => 124850.50, 'purchases' => 98240.00, 'low_stock' => 2];
         View::render($view, [
             'title' => $title,
             'metrics' => $metrics,
             'products' => $products,
             'categories' => $categories,
+            'people' => $people,
+            'purchases' => $purchases,
+            'sales' => $sales,
+            'movements' => $movements,
+            'users' => $users,
+            'reports' => $reports,
         ], 'demo');
     }
 }

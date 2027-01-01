@@ -20,6 +20,11 @@ use App\Middleware\DemoMiddleware;
 
 $router = new Router();
 
+$router->get('/', function (): void {
+    header('Location: /login', true, 302);
+    exit;
+});
+
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login'], [CsrfMiddleware::class]);
 $router->get('/register', [AuthController::class, 'showRegister']);
@@ -48,6 +53,12 @@ $router->get('/demo', [DemoController::class, 'index'], [DemoMiddleware::class])
 $router->get('/demo/dashboard', [DemoController::class, 'dashboard'], [DemoMiddleware::class]);
 $router->get('/demo/products', [DemoController::class, 'products'], [DemoMiddleware::class]);
 $router->get('/demo/categories', [DemoController::class, 'categories'], [DemoMiddleware::class]);
+$router->get('/demo/people', [DemoController::class, 'people'], [DemoMiddleware::class]);
+$router->get('/demo/purchases', [DemoController::class, 'purchases'], [DemoMiddleware::class]);
+$router->get('/demo/sales', [DemoController::class, 'sales'], [DemoMiddleware::class]);
+$router->get('/demo/inventory', [DemoController::class, 'inventory'], [DemoMiddleware::class]);
+$router->get('/demo/users', [DemoController::class, 'users'], [DemoMiddleware::class]);
+$router->get('/demo/reports', [DemoController::class, 'reports'], [DemoMiddleware::class]);
 
 $router->get('/health', function (): void {
     header('Content-Type: application/json');
