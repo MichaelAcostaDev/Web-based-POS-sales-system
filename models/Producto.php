@@ -18,7 +18,7 @@ final class Producto
     public function create(string $companyId, array $data): void
     {
         $stmt = Database::connection()->prepare(
-            'INSERT INTO products(company_id,category_id,name,sku,purchase_price,sale_price,stock) VALUES(?,?,?,?,?,?,?)'
+            'INSERT INTO products(company_id,category_id,name,sku,purchase_price,sale_price,stock,image_path) VALUES(?,?,?,?,?,?,?,?)'
         );
         $stmt->execute([
             $companyId,
@@ -28,6 +28,7 @@ final class Producto
             $data['purchase_price'],
             $data['sale_price'],
             $data['stock'],
+            $data['image_path'] ?? null,
         ]);
     }
 

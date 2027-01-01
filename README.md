@@ -47,7 +47,12 @@ Copy `.env.example` to `.env` and configure public/private credentials separatel
 - Public/browser key: `SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_ANON_KEY`
 - Auth: `SUPABASE_URL`
 - PostgreSQL: `SUPABASE_DB_*`
-- Secret/service key: `SUPABASE_SERVICE_ROLE_KEY` (server-only; never expose it to views or JavaScript)
+- Optional server-only: `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SECRET_KEY`
+- Optional CA override: `SUPABASE_CA_BUNDLE`
+- Optional Storage bucket: `SUPABASE_STORAGE_BUCKET`
+- `APP_KEY` is reserved for future application signing/encryption; it is not required by the current POS
+
+The service-role/secret key must remain outside browser code, logs, views and Git. The application currently uses the publishable key plus the authenticated user's access token for Auth and Storage.
 
 Remote database migrations are intentionally not executed automatically. Apply `database/migrations/2026123101_create_pos_schema.sql` through the Supabase SQL editor or an authorized migration process after reviewing the tenant and RLS policies.
 
@@ -58,8 +63,7 @@ Supabase Auth access tokens are verified through the Auth `/auth/v1/user` endpoi
 The demo uses fixed fictional data and never accesses real company records.
 
 ## Supabase Storage
-
-Storage endpoints are not enabled by a model until upload configuration and server-side validation are implemented. Do not place the service-role key in browser-accessible code.
+Product uploads are implemented in `Models\SupabaseStorage` and the product controller. The server validates JPEG, PNG and WebP, 5 MB maximum, and stores tenant-scoped object paths in `products.image_path`. A real bucket and Storage policies must exist in Supabase before uploads can succeed. The legacy `files/` directory has no code references and is not used by NPM/Gulp or Storage.
 
 ## AdminLTE
 

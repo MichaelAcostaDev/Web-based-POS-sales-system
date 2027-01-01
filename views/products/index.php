@@ -3,7 +3,7 @@
 </div>
 <div class="row">
     <div class="col-md-4">
-        <form method="post" action="/products" class="card card-body">
+        <form method="post" action="/products" enctype="multipart/form-data" class="card card-body">
             <?= \App\Support\Csrf::field() ?>
             <input class="form-control mb-2" name="name" placeholder="Name" required>
             <input class="form-control mb-2" name="sku" placeholder="SKU">
@@ -16,6 +16,7 @@
             <input class="form-control mb-2" name="purchase_price" type="number" min="0" step="0.01" value="0" placeholder="Purchase price">
             <input class="form-control mb-2" name="sale_price" type="number" min="0" step="0.01" value="0" placeholder="Sale price">
             <input class="form-control mb-3" name="stock" type="number" min="0" step="0.001" value="0" placeholder="Stock">
+            <input class="form-control mb-3" name="image" type="file" accept="image/jpeg,image/png,image/webp">
             <button class="btn btn-primary">Create product</button>
         </form>
     </div>

@@ -7,6 +7,7 @@ use App\Support\Flash;
 use App\Support\Response;
 use App\Support\View;
 use Models\Producto;
+use Models\SupabaseStorage;
 
 final class ProductController
 {
@@ -46,6 +47,20 @@ final class ProductController
             if (!$companyId) {
                 throw new \RuntimeException('No active company');
             }
+            $imagePath = null;
+            if (!empty($_FILES['image']['tmp_name']) && is_uploaded_file($_FILES['image']['tmp_name'])) {
+                $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                $mime = (string) $finfo->file($_FILES['image']['tmp_name']);
+                $contents = (string) file_get_contents($_FILES['image']['tmp_name']);
+                $extension = match ($mime) {
+                    'image/png' => 'png',
+                    'image/webp' => 'webp',
+                    default => 'jpg',
+                };
+                $storagePath = 'companies/' . $companyId . '/products/' . bin2hex(random_bytes(16)) . '.' . $extension;
+                (new SupabaseStorage())->upload($storagePath, $mime, $contents);
+                $imagePath = $storagePath;
+            }
             (new Producto())->create($companyId, [
                 'category_id' => $categoryId,
                 'name' => $name,
@@ -53,6 +68,7 @@ final class ProductController
                 'purchase_price' => $purchasePrice,
                 'sale_price' => $salePrice,
                 'stock' => $stock,
+                'image_path' => $imagePath,
             ]);
             Flash::add('success', 'Product created.');
         } catch (\Throwable $error) {

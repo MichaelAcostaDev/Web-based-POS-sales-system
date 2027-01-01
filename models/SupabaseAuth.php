@@ -83,6 +83,10 @@ final class SupabaseAuth
             CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_SLASHES),
             CURLOPT_TIMEOUT => 15,
         ]);
+        $caBundle = (string) Env::get('SUPABASE_CA_BUNDLE', '');
+        if ($caBundle !== '') {
+            curl_setopt($ch, CURLOPT_CAINFO, $caBundle);
+        }
         $raw = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if ($raw === false) {
