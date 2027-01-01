@@ -1,0 +1,15 @@
+.git
+.vscode
+.vercel
+node_modules
+vendor
+.env
+.env.*
+includes/.env
+includes/.env.*
+public/build
+public/dist
+public/plugins
+storage/logs/*
+storage/uploads/*
+storage/cache/*
