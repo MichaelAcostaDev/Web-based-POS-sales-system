@@ -1,16 +1,34 @@
 @media (max-width: 575.98px) {
   body.login-page {
     min-height: 100vh;
+    padding: 1rem;
   }
 
   .login-box,
   .register-box {
-    width: min(92vw, 360px);
+    width: min(100%, 360px);
+    margin: 0 auto;
   }
 
   .login-box .card,
   .register-box .card {
-    margin-bottom: 1rem;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .login-card-body {
+    padding: 1.25rem;
+  }
+
+  .login-box-msg {
+    padding: 0;
+    white-space: normal;
+  }
+
+  .login-card-body > p > a {
+    display: inline-block;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .main-sidebar {
@@ -34,4 +52,16 @@
   form.row > [class*="col-"] {
     margin-bottom: .5rem;
   }
+}
+
+.login-box,
+.register-box {
+  width: min(100% - 2rem, 360px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.login-box .card,
+.register-box .card {
+  width: 100%;
 }

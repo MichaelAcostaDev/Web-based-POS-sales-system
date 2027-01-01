@@ -17,7 +17,13 @@ final class AuthController
 
     public function showRegister(): void
     {
-        View::render('auth/register', ['title' => 'Register', 'csrfField' => Csrf::field(), 'messages' => Flash::all()], 'auth');
+        View::render('auth/register', [
+            'title' => 'Register',
+            'csrfField' => Csrf::field(),
+            'messages' => Flash::all(),
+            'authPageClass' => 'register-page',
+            'authBoxClass' => 'register-box',
+        ], 'auth');
     }
 
     public function register(): void

@@ -1,26 +1,20 @@
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h1 class="h4 mb-3">Sign in</h1>
-                <form method="post" action="/login">
-                    <?= $csrfField ?>
-                    <div class="mb-3">
-                        <label class="form-label" for="email">Email</label>
-                        <input class="form-control" id="email" name="email" type="email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="password">Password</label>
-                        <input class="form-control" id="password" name="password" type="password" required>
-                    </div>
-                    <button class="btn btn-primary w-100">Sign in</button>
-                </form>
-                <div class="mt-3 d-flex justify-content-between">
-                    <a href="/register">Create account</a>
-                    <a href="/recover">Forgot password</a>
-                </div>
-                <a class="btn btn-outline-secondary w-100 mt-3" href="/demo">Open public demo</a>
-            </div>
-        </div>
+<p class="login-box-msg">Sign in to start your session</p>
+<form method="post" action="/login">
+    <?= $csrfField ?>
+    <div class="input-group mb-3">
+        <input class="form-control" id="email" name="email" type="email" placeholder="Email" autocomplete="username" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-envelope"></span></div></div>
     </div>
+    <div class="input-group mb-3">
+        <input class="form-control" id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-lock"></span></div></div>
+    </div>
+    <div class="row">
+        <div class="col-12"><button class="btn btn-primary btn-block" type="submit">Sign in</button></div>
+    </div>
+</form>
+<div class="social-auth-links text-center mb-3">
+    <a class="btn btn-block btn-outline-primary" href="/demo"><i class="fas fa-eye mr-2"></i>Open public demo</a>
 </div>
+<p class="mb-1"><a href="/recover">I forgot my password</a></p>
+<p class="mb-0"><a href="/register" class="text-center">Create an account</a></p>

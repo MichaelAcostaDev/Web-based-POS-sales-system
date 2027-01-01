@@ -1,11 +1,10 @@
-<div class="row justify-content-center">
-    <div class="col-md-5 card shadow-sm p-4">
-        <h1 class="h4">Password recovery</h1>
-        <form method="post" action="/recover">
-            <?= $csrfField ?>
-            <input class="form-control mb-3" name="email" type="email" placeholder="Email" required>
-            <button class="btn btn-primary w-100">Send recovery email</button>
-        </form>
-        <a class="mt-3" href="/login">Back to login</a>
+<p class="login-box-msg">Enter your email to receive password recovery instructions</p>
+<form method="post" action="/recover">
+    <?= $csrfField ?>
+    <div class="input-group mb-3">
+        <input class="form-control" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-envelope"></span></div></div>
     </div>
-</div>
+    <button class="btn btn-primary btn-block">Send recovery email</button>
+</form>
+<p class="mt-3 mb-0"><a href="/login">Back to sign in</a></p>

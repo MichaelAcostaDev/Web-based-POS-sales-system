@@ -1,13 +1,18 @@
-<div class="row justify-content-center">
-    <div class="col-md-5 card shadow-sm p-4">
-        <h1 class="h4">Create account</h1>
-        <form method="post" action="/register">
-            <?= $csrfField ?>
-            <input class="form-control mb-2" name="name" placeholder="Name" required>
-            <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
-            <input class="form-control mb-3" name="password" type="password" minlength="8" placeholder="Password" required>
-            <button class="btn btn-primary w-100">Register</button>
-        </form>
-        <a class="mt-3" href="/login">Back to login</a>
+<p class="login-box-msg">Register a new account</p>
+<form method="post" action="/register">
+    <?= $csrfField ?>
+    <div class="input-group mb-3">
+        <input class="form-control" name="name" placeholder="Full name" autocomplete="name" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-user"></span></div></div>
     </div>
-</div>
+    <div class="input-group mb-3">
+        <input class="form-control" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-envelope"></span></div></div>
+    </div>
+    <div class="input-group mb-3">
+        <input class="form-control" name="password" type="password" minlength="8" placeholder="Password" autocomplete="new-password" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-lock"></span></div></div>
+    </div>
+    <button class="btn btn-primary btn-block">Register</button>
+</form>
+<p class="mt-3 mb-0"><a href="/login" class="text-center">I already have an account</a></p>

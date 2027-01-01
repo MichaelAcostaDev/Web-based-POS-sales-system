@@ -9,11 +9,11 @@
     <link rel="stylesheet" href="<?= asset('dist/css/adminlte.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('build/css/app.css') ?>">
 </head>
-<body class="hold-transition login-page">
-<div class="login-box">
+<body class="hold-transition <?= htmlspecialchars($authPageClass ?? 'login-page', ENT_QUOTES, 'UTF-8') ?>">
+<div class="<?= htmlspecialchars($authBoxClass ?? 'login-box', ENT_QUOTES, 'UTF-8') ?>">
     <div class="card card-outline card-primary">
         <div class="card-header text-center"><a href="/" class="h1"><b>POS</b></a></div>
-        <div class="card-body">
+        <div class="card-body login-card-body">
     <?php foreach ($messages ?? [] as $message): ?>
         <div class="alert alert-<?= htmlspecialchars($message['type'], ENT_QUOTES, 'UTF-8') ?>">
             <?= htmlspecialchars($message['message'], ENT_QUOTES, 'UTF-8') ?>
@@ -26,5 +26,6 @@
 <script src="<?= asset('plugins/jquery/jquery.min.js') ?>"></script>
 <script src="<?= asset('plugins/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= asset('dist/js/adminlte.min.js') ?>"></script>
+<script src="<?= asset('build/js/app.js') ?>"></script>
 </body>
 </html>
