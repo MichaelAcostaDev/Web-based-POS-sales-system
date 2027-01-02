@@ -3,6 +3,7 @@
 namespace Models;
 
 use App\Support\Env;
+use App\Support\Locale;
 use RuntimeException;
 
 final class SupabaseAuth
@@ -101,7 +102,13 @@ final class SupabaseAuth
             throw new RuntimeException('Supabase returned an invalid response');
         }
         if ($status >= 400) {
-            throw new RuntimeException((string) ($payload['msg'] ?? $payload['error_description'] ?? 'Authentication request failed'));
+            $message = (string) ($payload['msg'] ?? $payload['error_description'] ?? 'Authentication request failed');
+            if (stripos($message, 'email rate limit exceeded') !== false) {
+                $message = Locale::current() === 'es'
+                    ? 'Se excedio el limite de correos. Espera unos minutos antes de intentar de nuevo.'
+                    : 'The email sending limit was exceeded. Wait a few minutes before trying again.';
+            }
+            throw new RuntimeException($message);
         }
         return $payload;
     }
