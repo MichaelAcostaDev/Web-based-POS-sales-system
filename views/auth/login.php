@@ -18,3 +18,37 @@
 </div>
 <p class="mb-1"><a href="/recover">I forgot my password</a></p>
 <p class="mb-0"><a href="/register" class="text-center">Create an account</a></p>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const params = new URLSearchParams(window.location.hash.substring(1));
+    const accessToken = params.get('access_token');
+    const type = params.get('type');
+    if (!accessToken || type !== 'signup') {
+        return;
+    }
+
+    const csrf = document.querySelector('input[name="_csrf"]');
+    const body = new URLSearchParams({
+        access_token: accessToken,
+        _csrf: csrf ? csrf.value : ''
+    });
+
+    fetch('/auth/callback', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: body.toString()
+    })
+        .then(function (response) {
+            return response.json().then(function (payload) {
+                if (!response.ok) {
+                    throw new Error(payload.error || 'Email confirmation failed.');
+                }
+                window.location.replace(payload.redirect || '/dashboard');
+            });
+        })
+        .catch(function (error) {
+            console.error(error.message);
+        });
+});
+</script>

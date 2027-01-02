@@ -77,31 +77,51 @@ final class AuthController
             $result = (new SupabaseAuth())->login($email, $password);
             $accessToken = $result['access_token'] ?? '';
             $verifiedUser = (new SupabaseAuth())->verifyAccessToken($accessToken);
-            session_regenerate_id(true);
-            $_SESSION['auth'] = [
-                'id' => $verifiedUser['id'] ?? null,
-                'email' => $verifiedUser['email'] ?? $email,
-                'name' => $verifiedUser['user_metadata']['name'] ?? $email,
-            ];
-            $_SESSION['supabase_access_token'] = $accessToken;
-            if (\App\Core\Database::isConfigured()) {
-                try {
-                    $pdo = \App\Core\Database::connection();
-                    $stmt = $pdo->prepare('SELECT company_id FROM memberships WHERE auth_user_id=? ORDER BY created_at LIMIT 1');
-                    $stmt->execute([$_SESSION['auth']['id']]);
-                    if ($membership = $stmt->fetch()) {
-                        $_SESSION['current_company_id'] = $membership['company_id'];
-                    }
-                } catch (\Throwable) {
-                    // Authentication remains available while tenant database configuration is blocked.
-                }
-            }
+            $this->establishSession($verifiedUser, $accessToken, $email);
             $target = $_SESSION['intended_url'] ?? '/dashboard';
             unset($_SESSION['intended_url']);
             Response::redirect($target);
         } catch (\Throwable $error) {
             Flash::add('danger', $error->getMessage());
             Response::redirect('/login');
+        }
+    }
+
+    public function callback(): void
+    {
+        header('Content-Type: application/json');
+
+        try {
+            $accessToken = (string) ($_POST['access_token'] ?? '');
+            $verifiedUser = (new SupabaseAuth())->verifyAccessToken($accessToken);
+            $this->establishSession($verifiedUser, $accessToken);
+            echo json_encode(['redirect' => '/dashboard']);
+        } catch (\Throwable $error) {
+            http_response_code(400);
+            echo json_encode(['error' => $error->getMessage()]);
+        }
+    }
+
+    private function establishSession(array $verifiedUser, string $accessToken, string $fallbackEmail = ''): void
+    {
+        session_regenerate_id(true);
+        $_SESSION['auth'] = [
+            'id' => $verifiedUser['id'] ?? null,
+            'email' => $verifiedUser['email'] ?? $fallbackEmail,
+            'name' => $verifiedUser['user_metadata']['name'] ?? $fallbackEmail,
+        ];
+        $_SESSION['supabase_access_token'] = $accessToken;
+        if (\App\Core\Database::isConfigured()) {
+            try {
+                $pdo = \App\Core\Database::connection();
+                $stmt = $pdo->prepare('SELECT company_id FROM memberships WHERE auth_user_id=? ORDER BY created_at LIMIT 1');
+                $stmt->execute([$_SESSION['auth']['id']]);
+                if ($membership = $stmt->fetch()) {
+                    $_SESSION['current_company_id'] = $membership['company_id'];
+                }
+            } catch (\Throwable) {
+                // Authentication remains available while tenant database configuration is blocked.
+            }
         }
     }
 
