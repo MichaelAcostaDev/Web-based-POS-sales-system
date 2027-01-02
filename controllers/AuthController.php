@@ -15,6 +15,14 @@ final class AuthController
         View::render('auth/login', ['title' => 'Login', 'csrfField' => Csrf::field(), 'messages' => Flash::all()], 'auth');
     }
 
+    public function showConfirm(): void
+    {
+        View::render('auth/confirm', [
+            'title' => 'Email confirmation',
+            'csrfField' => Csrf::field(),
+        ], 'auth');
+    }
+
     public function showRegister(): void
     {
         View::render('auth/register', [
@@ -93,9 +101,8 @@ final class AuthController
 
         try {
             $accessToken = (string) ($_POST['access_token'] ?? '');
-            $verifiedUser = (new SupabaseAuth())->verifyAccessToken($accessToken);
-            $this->establishSession($verifiedUser, $accessToken);
-            echo json_encode(['redirect' => '/dashboard']);
+            (new SupabaseAuth())->verifyAccessToken($accessToken);
+            echo json_encode(['confirmed' => true]);
         } catch (\Throwable $error) {
             http_response_code(400);
             echo json_encode(['error' => $error->getMessage()]);

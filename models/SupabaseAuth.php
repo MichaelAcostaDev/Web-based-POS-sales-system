@@ -17,11 +17,12 @@ final class SupabaseAuth
 
     public function register(string $email, string $password, string $name): array
     {
-        $redirect = rtrim((string) Env::get('APP_URL', 'http://localhost:8000'), '/') . '/login';
+        $redirect = rtrim((string) Env::get('APP_URL', 'http://localhost:8000'), '/') . '/auth/confirm';
         return $this->request('POST', '/auth/v1/signup?redirect_to=' . rawurlencode($redirect), [
             'email' => $email,
             'password' => $password,
             'data' => ['name' => $name],
+            'redirect_to' => $redirect,
         ]);
     }
 

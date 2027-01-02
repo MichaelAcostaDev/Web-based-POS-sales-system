@@ -1,6 +1,6 @@
-<?php $isDemo = $demoLayout ?? false; ?>
+<?php $isDemo = $demoLayout ?? false; $locale = \App\Support\Locale::current(); ?>
 <!doctype html>
-<html lang="en">
+<html lang="<?= htmlspecialchars($locale, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,6 +76,33 @@
 </div>
 <script src="<?= asset('plugins/jquery/jquery.min.js') ?>"></script>
 <script src="<?= asset('plugins/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (document.documentElement.lang !== 'es') return;
+    const translations = {
+        'Public Demo': 'Demostracion publica',
+        'POS System': 'Sistema POS',
+        'Logout': 'Cerrar sesion',
+        'Private login': 'Inicio de sesion privado',
+        'Dashboard': 'Panel',
+        'Categories': 'Categorias',
+        'Products': 'Productos',
+        'People': 'Personas',
+        'Purchases': 'Compras',
+        'Sales': 'Ventas',
+        'Inventory': 'Inventario',
+        'Users': 'Usuarios',
+        'Reports': 'Reportes',
+        'Home': 'Inicio'
+    };
+    document.querySelectorAll('p, a, button, span').forEach(function (element) {
+        const value = element.childNodes.length === 1 && element.firstChild.nodeType === Node.TEXT_NODE
+            ? element.textContent.trim()
+            : '';
+        if (translations[value]) element.textContent = translations[value];
+    });
+});
+</script>
 <?php if ($isDemo): ?>
 <script src="<?= asset('plugins/datatables/jquery.dataTables.min.js') ?>"></script>
 <script src="<?= asset('plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') ?>"></script>

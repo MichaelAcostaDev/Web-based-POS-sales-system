@@ -27,6 +27,7 @@ $router->get('/', function (): void {
 
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login'], [CsrfMiddleware::class]);
+$router->get('/auth/confirm', [AuthController::class, 'showConfirm']);
 $router->post('/auth/callback', [AuthController::class, 'callback'], [CsrfMiddleware::class]);
 $router->get('/register', [AuthController::class, 'showRegister']);
 $router->post('/register', [AuthController::class, 'register'], [CsrfMiddleware::class]);
