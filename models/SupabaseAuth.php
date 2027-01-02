@@ -16,6 +16,37 @@ final class SupabaseAuth
         ]);
     }
 
+    /*
+    public function sendSmsOtp(string $phone, bool $createUser = false): array
+    {
+        $phone = $this->normalizePhone($phone);
+        return $this->request('POST', '/auth/v1/otp', [
+            'phone' => $phone,
+            'create_user' => $createUser,
+        ]);
+    }
+
+    public function verifySmsOtp(string $phone, string $token): array
+    {
+        $phone = $this->normalizePhone($phone);
+        return $this->request('POST', '/auth/v1/verify', [
+            'phone' => $phone,
+            'token' => $token,
+            'type' => 'sms',
+        ]);
+    }
+
+    private function normalizePhone(string $phone): string
+    {
+        $phone = trim($phone);
+        $phone = preg_replace('/[()\s.-]/', '', $phone) ?? $phone;
+        if ($phone !== '' && $phone[0] !== '+') {
+            $phone = '+' . $phone;
+        }
+        return $phone;
+    }
+    */
+
     public function register(string $email, string $password, string $name): array
     {
         $redirect = rtrim((string) Env::get('APP_URL', 'http://localhost:8000'), '/') . '/auth/confirm';

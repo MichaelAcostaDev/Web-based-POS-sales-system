@@ -95,6 +95,53 @@ final class AuthController
         }
     }
 
+    /*
+    public function requestSmsOtp(): void
+    {
+        $phone = trim((string) ($_POST['phone'] ?? ''));
+        $createUser = ($_POST['create_user'] ?? '') === '1';
+        $phone = preg_replace('/[()\s.-]/', '', $phone) ?? $phone;
+        if ($phone !== '' && $phone[0] !== '+') {
+            $phone = '+' . $phone;
+        }
+        if (!preg_match('/^\+[1-9][0-9]{7,14}$/', $phone)) {
+            Flash::add('danger', 'Enter a valid phone number with international prefix, for example +18095551234.');
+            Response::redirect($createUser ? '/register' : '/login');
+        }
+
+        try {
+            (new SupabaseAuth())->sendSmsOtp($phone, $createUser);
+            $_SESSION['sms_phone_pending'] = $phone;
+            Flash::add('success', 'SMS verification code sent.');
+        } catch (\Throwable $error) {
+            Flash::add('danger', $error->getMessage());
+        }
+        Response::redirect($createUser ? '/register' : '/login');
+    }
+
+    public function verifySmsOtp(): void
+    {
+        $phone = (string) ($_SESSION['sms_phone_pending'] ?? '');
+        $token = trim((string) ($_POST['sms_token'] ?? ''));
+        if ($phone === '' || !preg_match('/^[0-9]{6,8}$/', $token)) {
+            Flash::add('danger', 'Enter the verification code sent to your phone.');
+            Response::redirect('/login');
+        }
+
+        try {
+            $result = (new SupabaseAuth())->verifySmsOtp($phone, $token);
+            $accessToken = (string) ($result['access_token'] ?? '');
+            $verifiedUser = (new SupabaseAuth())->verifyAccessToken($accessToken);
+            unset($_SESSION['sms_phone_pending']);
+            $this->establishSession($verifiedUser, $accessToken);
+            Response::redirect('/dashboard');
+        } catch (\Throwable $error) {
+            Flash::add('danger', $error->getMessage());
+            Response::redirect('/login');
+        }
+    }
+    */
+
     public function callback(): void
     {
         header('Content-Type: application/json');
